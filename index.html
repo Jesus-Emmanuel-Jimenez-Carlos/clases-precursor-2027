@@ -83,8 +83,14 @@
     scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x;
     overscroll-behavior-x: contain; background: #0b2f6b; }
   .ventana::-webkit-scrollbar { display: none; }
-  .pista { display: flex; padding: 0 8%; }
-  .diapositiva { flex: 0 0 84%; scroll-snap-align: center; aspect-ratio: 4 / 3; background: #0b2f6b; }
+  .pista { display: flex; padding: 0 8%; height: 100%; }
+  /* La altura del carrusel la fija el JS (min. 68% del viewport, 680 px,
+     95% del ancho): cada diapositiva mide de ancho lo que su foto necesita
+     a esa altura, así que la foto llena su diapositiva sin recorte y la foto
+     + su pie caben siempre en la pantalla. Sin aspect-ratio fijo: antes la
+     proporción fija hacía la diapositiva más alta que la pantalla en
+     ventanas bajas y la foto se veía recortada. */
+  .diapositiva { flex: 0 0 84%; scroll-snap-align: center; background: #0b2f6b; }
   .espaciador { flex: 0 0 auto; }
   .diapositiva img { width: 100%; height: 100%; object-fit: contain; display: block;
     -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
@@ -167,7 +173,6 @@
     h2 { font-size: 25px; margin-top: 38px; }
     .celda { min-width: 96px; padding: 14px 8px; }
     .celda .num { font-size: 42px; }
-    .diapositiva { aspect-ratio: 16 / 10; }
     .tarjeta-video { padding: 18px; gap: 18px; }
     .mini-video { flex-basis: 240px; }
   }
@@ -183,7 +188,6 @@
     .subtitulo { font-size: 17px; }
     .celda { min-width: 64px; }
     .celda .num { font-size: 28px; }
-    .diapositiva { aspect-ratio: 3 / 3.4; }
     .flecha { width: 38px; height: 38px; font-size: 22px; }
     .tarjeta-video { flex-direction: column; }
     .mini-video { flex-basis: auto; width: 100%; max-width: 320px; }
@@ -227,16 +231,16 @@
     <div class="marco-carrusel">
       <div class="ventana" id="ventana">
         <div class="pista" id="pista">
-          <div class="diapositiva" data-i="0"><img src="fotos/foto-05-grupo-marco-precursores.jpg" alt="Grupo de precursores con marco decorativo" data-pie="Queridos precursores: Jehov&aacute; bendiga su fiel servicio" draggable="false"></div>
-          <div class="diapositiva" data-i="1"><img src="fotos/foto-06-grupo-reunion-especial-2027.jpg" alt="Grupo de precursores en la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Congregaci&oacute;n Iturbide-Mapachapa" draggable="false"></div>
-          <div class="diapositiva" data-i="2"><img src="fotos/foto-07-salon-lleno-reunion-especial.jpg" alt="Sal&oacute;n lleno durante la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Cto. Ver-26" draggable="false"></div>
-          <div class="diapositiva" data-i="3"><img src="fotos/foto-08-yarely-ramirez.jpg" alt="Wendy Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Wendy Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="4"><img src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Durán con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Durán &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="5"><img src="fotos/foto-10-juana-galvez.jpg" alt="Juana G&aacute;lvez con el libro Cumple completamente tu ministerio" data-pie="Juana G&aacute;lvez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="6"><img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail Osorio con el libro Cumple completamente tu ministerio" data-pie="Abigail Osorio &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="7"><img src="fotos/foto-2-montalvo-lopez.jpg" alt="Alejandro Montalvo con el libro Cumple completamente tu ministerio" data-pie="Alejandro Montalvo &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="8"><img src="fotos/foto-3-miguel-cruz.jpg" alt="Jahaziel Cruz con el libro Cumple completamente tu ministerio" data-pie="Jahaziel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="9"><img src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Jennifer Centurión con el libro Cumple completamente tu ministerio" data-pie="Jennifer Centuri&oacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="0"><img data-ar="1.326" src="fotos/foto-05-grupo-marco-precursores.jpg" alt="Grupo de precursores con marco decorativo" data-pie="Queridos precursores: Jehov&aacute; bendiga su fiel servicio" draggable="false"></div>
+          <div class="diapositiva" data-i="1"><img data-ar="1.417" src="fotos/foto-06-grupo-reunion-especial-2027.jpg" alt="Grupo de precursores en la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Congregaci&oacute;n Iturbide-Mapachapa" draggable="false"></div>
+          <div class="diapositiva" data-i="2"><img data-ar="2.000" src="fotos/foto-07-salon-lleno-reunion-especial.jpg" alt="Sal&oacute;n lleno durante la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Cto. Ver-26" draggable="false"></div>
+          <div class="diapositiva" data-i="3"><img data-ar="0.562" src="fotos/foto-08-yarely-ramirez.jpg" alt="Wendy Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Wendy Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="4"><img data-ar="0.706" src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Durán con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Durán &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="5"><img data-ar="0.562" src="fotos/foto-10-juana-galvez.jpg" alt="Juana G&aacute;lvez con el libro Cumple completamente tu ministerio" data-pie="Juana G&aacute;lvez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="6"><img data-ar="0.561" src="fotos/foto-1-abigail-osor.jpg" alt="Abigail Osorio con el libro Cumple completamente tu ministerio" data-pie="Abigail Osorio &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="7"><img data-ar="0.706" src="fotos/foto-2-montalvo-lopez.jpg" alt="Alejandro Montalvo con el libro Cumple completamente tu ministerio" data-pie="Alejandro Montalvo &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="8"><img data-ar="0.706" src="fotos/foto-3-miguel-cruz.jpg" alt="Jahaziel Cruz con el libro Cumple completamente tu ministerio" data-pie="Jahaziel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="9"><img data-ar="0.706" src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Jennifer Centurión con el libro Cumple completamente tu ministerio" data-pie="Jennifer Centuri&oacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
         </div>
       </div>
       <button class="flecha izq" id="btn-ant" aria-label="Foto anterior">&#8249;</button>
@@ -405,12 +409,51 @@ let pos = 1; // posición en la pista: 0 y 11 son clones, 1..10 son las fotos re
 let temporizadorCarrusel = null;
 let luzAbierta = false;
 
+// ALTURA DEL CARRUSEL (corrección de raíz, ronda 5): antes cada diapositiva
+// medía 84% del ancho con una proporción fija (16/10 en computadora), así que
+// en una ventana baja la foto + su pie NO cabían en la pantalla a la vez: en
+// 897×486 la diapositiva medía 520 px de alto en un viewport de 486 px — la
+// foto se veía recortada (a Abigail se le cortaba la cabeza, del salón lleno
+// solo se veía una franja del público) y el pie quedaba fuera de la pantalla,
+// por eso el navegador "nunca la vio asentada con su pie" aunque el
+// desplazamiento llegaba exacto a su sitio (medido: 2079 px, sin sobrepaso ni
+// oscilación). Ahora la altura manda: el carrusel mide min(68% de la altura
+// de la pantalla, 680 px, 95% del ancho), así que foto + pie + puntos caben
+// siempre en la pantalla; y cada diapositiva mide de ancho lo que su foto
+// necesita a esa altura (alto × proporción de la foto, con tope 84% del
+// ancho), de modo que la foto llena su diapositiva sin recorte y casi sin
+// huecos azules. La altura es la misma para todas las fotos: el carrusel no
+// cambia de altura de una foto a otra. La proporción de cada foto va en
+// data-ar (medida de los archivos), para que la geometría no dependa de que
+// la imagen ya haya cargado.
+function altoCarrusel() {
+  return Math.max(180, Math.min(window.innerHeight * 0.68, 680, ventana.clientWidth * 0.95));
+}
 function medirCarrusel() {
-  const w = ventana.clientWidth * 0.84;
+  const W = ventana.clientWidth;
+  const H = altoCarrusel();
+  ventana.style.height = H + 'px';
+  const maxAncho = W * 0.84;
   pista.querySelectorAll('.diapositiva').forEach(function (d) {
-    d.style.flexBasis = w + 'px';
+    const img = d.querySelector('img');
+    let ar = parseFloat(img.getAttribute('data-ar') || '0');
+    if (!ar && img.naturalWidth) ar = img.naturalWidth / img.naturalHeight;
+    if (!ar) ar = 4 / 3;
+    d.style.flexBasis = Math.min(maxAncho, H * ar) + 'px';
   });
-  espaciador.style.width = (ventana.clientWidth * 0.08) + 'px';
+  // Espaciador final: su ancho es 8% del ancho, PERO con anchos por foto el
+  // centro del clon de la primera foto puede quedar más allá del
+  // desplazamiento máximo; en ese caso se ensancha lo justo para que sea
+  // alcanzable (el bucle no debe depender de ningún redondeo).
+  const clonP = hijas()[TOTAL + 1];
+  let esp = W * 0.08;
+  espaciador.style.width = esp + 'px';
+  const centroClon = clonP.offsetLeft + clonP.offsetWidth / 2 - W / 2;
+  const maxDesp = ventana.scrollWidth - W;
+  if (centroClon > maxDesp) {
+    esp += (centroClon - maxDesp) + 2;
+    espaciador.style.width = esp + 'px';
+  }
 }
 // Desplazamiento que centra a la hija k, medido desde su posición real
 // (offsetLeft) y limitado al rango alcanzable [0, máximo].
