@@ -8,18 +8,32 @@
   * { box-sizing: border-box; }
   html, body { overflow-x: hidden; }
   body { margin: 0; color: #12233d;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.55;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.55;
     background: linear-gradient(180deg, #cfe4fb 0, #e4f0fd 260px, #f2f7fe 100%); }
   a { color: #0b5cab; }
-  .columna { max-width: 780px; margin: 0 auto; background: #fff;
-    padding: 28px 28px 40px; box-shadow: 0 0 24px rgba(11, 47, 107, .18); }
-  .banda { height: 12px; margin: -28px -28px 22px;
+  /* Página A TODO EL ANCHO: sin columna central angosta ni bordes laterales.
+     El contenido usa todo el viewport, con un padding lateral cómodo que
+     crece con la pantalla (16 px en el celular, hasta 64 px en computadora).
+     --pad-x / --pad-top son las variables que usan también las bandas. */
+  .columna { --pad-x: clamp(16px, 4vw, 64px); --pad-top: 28px;
+    width: 100%; margin: 0;
+    background: linear-gradient(180deg, #ffffff 0, #f7fbff 100%);
+    padding: var(--pad-top) var(--pad-x) 48px; }
+  .banda { height: 12px; margin: calc(var(--pad-top) * -1) calc(var(--pad-x) * -1) 22px;
     background: linear-gradient(90deg, #0b2f6b, #0b5cab 40%, #2f8fe0 70%, #7cc0f5); }
-  .banda2 { height: 3px; margin: -22px -28px 22px; background: #bcd8f7; }
-  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0 0 6px; color: #0b2f6b; }
+  .banda2 { height: 3px; margin: -22px calc(var(--pad-x) * -1) 22px; background: #bcd8f7; }
+  /* Títulos con más personalidad: serif elegante (Palatino/Georgia, fuentes
+     del sistema, sin descargas externas); el cuerpo sigue en sans. */
+  h1, h2, .fecha, .subtitulo { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif; }
+  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0 0 6px; color: #0b2f6b; letter-spacing: .01em; }
   h1::after { content: ""; display: block; width: 96px; height: 5px; margin-top: 12px;
     background: linear-gradient(90deg, #0b5cab, #7cc0f5); border-radius: 3px; }
   .subtitulo { font-size: 19px; font-weight: 700; margin: 0 0 4px; color: #0b2f6b; }
+  /* Foto del encabezado: pequeña, al 30% de la del PDF (250 pt → 75 px).
+     Va PRIMERO el título y ABAJO la imagen, como pidió Jesús. */
+  .foto-encabezado { margin: 2px 0 12px; }
+  .foto-encabezado img { width: 75px; height: 75px; object-fit: cover;
+    border: 2px solid #bcd8f7; border-radius: 8px; display: block; }
   .tema { font-size: 17px; margin: 10px 0 2px; }
   .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; color: #0b2f6b; }
   h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px; color: #0b2f6b;
@@ -55,7 +69,9 @@
   .participantes { background: linear-gradient(180deg, #eaf3fe, #fff);
     border: 1px solid #bcd8f7; border-radius: 12px; padding: 18px 20px; margin: 22px 0; }
   .participantes h2 { margin: 0 0 12px; border-bottom: none; padding-bottom: 0; }
-  .participantes .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+  /* Participantes en UNA SOLA COLUMNA: uno debajo del otro, en todos los
+     tamaños de pantalla (también en la computadora). */
+  .participantes .lista { display: flex; flex-direction: column; gap: 10px; }
   .participantes .fila { display: flex; gap: 8px; align-items: baseline; }
   .participantes .rol { font-weight: 700; color: #0b5cab; white-space: nowrap; }
   .participantes .nombre { font-weight: 700; color: #12233d; }
@@ -118,6 +134,10 @@
   /* Temario */
   .programa .punto { margin-bottom: 18px; }
   .programa .punto p { margin: 5px 0; }
+  /* En pantallas anchas el texto corrido del programa va en medida cómoda
+     para leer (80 caracteres); las tarjetas de video y los demás bloques
+     siguen a todo el ancho. */
+  .programa > .punto > p { max-width: 80ch; }
   .tarjeta-video { display: flex; gap: 14px; align-items: flex-start;
     background: #eaf3fe; border-left: 4px solid #0b5cab; border-radius: 8px;
     padding: 14px; margin: 8px 0 4px; }
@@ -141,9 +161,7 @@
   /* Escritorio y pantallas grandes */
   @media (min-width: 1024px) {
     body { font-size: 18px; }
-    .columna { max-width: 1120px; padding: 36px 56px 48px; }
-    .banda { margin: -36px -56px 24px; }
-    .banda2 { margin: -24px -56px 24px; }
+    .columna { --pad-top: 36px; }
     h1 { font-size: 46px; }
     .subtitulo { font-size: 21px; }
     h2 { font-size: 25px; margin-top: 38px; }
@@ -152,19 +170,15 @@
     .diapositiva { aspect-ratio: 16 / 10; }
     .tarjeta-video { padding: 18px; gap: 18px; }
     .mini-video { flex-basis: 240px; }
-    .participantes .lista { gap: 12px 40px; }
   }
   /* Televisión / pantallas muy anchas */
   @media (min-width: 1500px) {
     body { font-size: 19px; }
-    .columna { max-width: 1240px; }
     h1 { font-size: 50px; }
   }
   @media (max-width: 600px) {
     body { font-size: 16px; }
-    .columna { padding: 20px 16px 32px; }
-    .banda { margin: -20px -16px 16px; }
-    .banda2 { margin: -16px -16px 16px; }
+    .columna { --pad-top: 20px; --pad-x: 16px; padding-bottom: 32px; }
     h1 { font-size: 27px; }
     .subtitulo { font-size: 17px; }
     .celda { min-width: 64px; }
@@ -173,7 +187,6 @@
     .flecha { width: 38px; height: 38px; font-size: 22px; }
     .tarjeta-video { flex-direction: column; }
     .mini-video { flex-basis: auto; width: 100%; max-width: 320px; }
-    .participantes .lista { grid-template-columns: 1fr; }
     .visor-cerrar { top: -10px; right: 0; }
     .visor-zoom { top: -10px; left: 0; }
   }
@@ -184,8 +197,9 @@
   <div class="banda"></div>
   <div class="banda2"></div>
   <h1>Reunión de los ancianos con los precursores y misioneros 2026-2027</h1>
+  <figure class="foto-encabezado"><img src="fotos/foto-estudio-familia.jpg" alt="Familia estudiando la Biblia al aire libre"></figure>
   <p class="tema"><strong>Tema:</strong> Ser precursores nos da estabilidad en tiempos inciertos (Col 1:23)</p>
-  <p class="fecha">VIERNES 22 DE ENERO DE 2027 &middot; 4:00 P.M. &middot; SAL&Oacute;N DEL REINO</p>
+  <p class="fecha">VIERNES 22 DE ENERO DE 2027 &middot; 4:00 P.M. &middot; SAL&Oacute;N DEL REINO DE MAPACHAPA</p>
 
   <section class="temporizador" aria-label="Cuenta regresiva">
     <div class="etiqueta">Falta para el inicio de la escuela de precursores</div>
@@ -195,7 +209,7 @@
       <div class="celda"><div class="num" id="cd-min">--</div><div class="lbl">minutos</div></div>
       <div class="celda"><div class="num" id="cd-seg">--</div><div class="lbl">segundos</div></div>
     </div>
-    <p class="nota-hora">viernes 22 de enero de 2027 &middot; 4:00 p.m. &middot; Sal&oacute;n del Reino</p>
+    <p class="nota-hora">viernes 22 de enero de 2027 &middot; 4:00 p.m. &middot; Sal&oacute;n del Reino de Mapachapa</p>
   </section>
 
   <section class="participantes" aria-label="Participantes">
@@ -232,7 +246,7 @@
     <div class="pie-foto" id="pie-foto">Queridos precursores: Jehov&aacute; bendiga su fiel servicio</div>
   </div>
   <div class="puntos" id="puntos"></div>
-  <p class="nota-musica" id="nota-musica">&#9834; M&uacute;sica de fondo: canci&oacute;n 81 &laquo;La vida del precursor&raquo; (instrumental, la que se usa en las reuniones) &middot; <a href="https://www.jw.org/es" target="_blank" rel="noopener">Esc&uacute;chala en jw.org</a></p>
+  <p class="nota-musica" id="nota-musica">&#9834; M&uacute;sica de fondo: canci&oacute;n 81 &laquo;La vida del precursor&raquo;</p>
 
   <div class="visor" id="visor" hidden>
     <div class="visor-marco">
@@ -251,7 +265,7 @@
   <div class="descarga">
     <h3>Opciones de descarga</h3>
     <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
-    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
+    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar programa en PDF</a>
   </div>
 
   <div class="programa">
@@ -313,7 +327,7 @@
   Los videos se ven en jw.org.</p>
 </main>
 <script>
-// Hora de inicio de la escuela de precursores: viernes 22 de enero de 2027, 4:00 p.m., salón del Reino.
+// Hora de inicio de la escuela de precursores: viernes 22 de enero de 2027, 4:00 p.m., Salón del Reino de Mapachapa.
 // Formato ISO con zona horaria de Ciudad de México (UTC-6 en enero).
 const FECHA_INICIO = '2027-01-22T16:00:00-06:00';
 const objetivo = new Date(FECHA_INICIO).getTime();
@@ -539,6 +553,33 @@ ventana.addEventListener('scroll', function () {
   clearTimeout(temporizadorScroll);
   temporizadorScroll = setTimeout(verificarAsentado, 200);
 });
+// ---------- Abrir el visor al tocar o hacer clic en una foto ----------
+// Antes NO había ningún manejador que abriera el visor desde el carrusel:
+// abrirVisor() existía pero nadie la llamaba, así que en la computadora el
+// clic con el ratón no hacía nada (y en el celular tampoco abría de verdad).
+// Ahora un toque (celular) o un clic con el ratón (computadora) sobre una
+// foto abre el visor con esa foto grande. Un arrastre para deslizar NO abre
+// el visor: solo se abre si el puntero apenas se mueve (menos de 8 px) y el
+// toque/clic dura menos de medio segundo, así que el deslizamiento con el
+// dedo o con el ratón sigue funcionando igual. Las flechas y el botón de
+// música están fuera de la ventana, así que este manejador no les afecta.
+let toqueCarrusel = null;
+ventana.addEventListener('pointerdown', function (e) {
+  toqueCarrusel = { x: e.clientX, y: e.clientY, t: Date.now() };
+});
+ventana.addEventListener('pointerup', function (e) {
+  if (!toqueCarrusel) return;
+  const t = toqueCarrusel;
+  toqueCarrusel = null;
+  const movido = Math.hypot(e.clientX - t.x, e.clientY - t.y);
+  if (movido > 8 || Date.now() - t.t > 500) return; // fue un arrastre, no un toque
+  const diapo = e.target.closest ? e.target.closest('.diapositiva') : null;
+  if (!diapo) return;
+  const i = parseInt(diapo.getAttribute('data-i'), 10);
+  if (isNaN(i)) return;
+  abrirVisor(i);
+});
+ventana.addEventListener('pointercancel', function () { toqueCarrusel = null; });
 // El avance automático NO usa setInterval: un intervalo fijo se dispara aunque
 // el desplazamiento anterior siga en curso, y eso era lo que saltaba fotos.
 // Cada avance se programa 3 s después de que termina el desplazamiento
@@ -740,8 +781,11 @@ btnMusica.addEventListener('click', function () {
 // el sonido automático hasta que el visitante interactúa con la página (o el
 // sitio tiene suficiente "índice de interacción con medios"), así que se
 // reintenta cada segundo durante 20 s por si el navegador lo permite en algún
-// momento, y la música arranca con la primera interacción (clic, toque o
-// tecla) como respaldo, salvo que la persona ya la haya silenciado a propósito.
+// momento, y la música arranca con la primera interacción (clic, toque,
+// tecla, desplazamiento o regreso a la pestaña) como respaldo, salvo que la
+// persona ya la haya silenciado a propósito. Ninguna página puede FORZAR el
+// sonido antes de la primera interacción: esto es lo más agresivo que el
+// navegador permite.
 let intentosMusica = 0;
 function intentarMusica() {
   if (silenciadoPorUsuario || !audio.paused) return;
@@ -761,6 +805,9 @@ function arrancarEnInteraccion() {
 }
 document.addEventListener('pointerdown', arrancarEnInteraccion);
 document.addEventListener('keydown', arrancarEnInteraccion);
+document.addEventListener('touchstart', arrancarEnInteraccion, { passive: true });
+document.addEventListener('scroll', arrancarEnInteraccion, { passive: true });
+window.addEventListener('focus', arrancarEnInteraccion);
 actualizarBotonMusica();
 
 medirCarrusel();
