@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clases de precursor — 22 de enero de 2027</title>
+<title>Reunión de los ancianos con los precursores y misioneros 2026-2027</title>
 <style>
   * { box-sizing: border-box; }
   html, body { overflow-x: hidden; }
@@ -182,8 +182,7 @@
 <main class="columna">
   <div class="banda"></div>
   <div class="banda2"></div>
-  <h1>Clases de precursor</h1>
-  <p class="subtitulo">Reuni&oacute;n de los ancianos con los precursores y misioneros 2026-2027</p>
+  <h1>Reunión de los ancianos con los precursores y misioneros 2026-2027</h1>
   <p class="tema"><strong>Tema:</strong> Ser precursores nos da estabilidad en tiempos inciertos (Col 1:23)</p>
   <p class="fecha">VIERNES 22 DE ENERO DE 2027 &middot; 4:00 P.M. &middot; SAL&Oacute;N DEL REINO</p>
 
@@ -222,7 +221,7 @@
           <div class="diapositiva" data-i="6"><img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail Osorio con el libro Cumple completamente tu ministerio" data-pie="Abigail Osorio &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="7"><img src="fotos/foto-2-montalvo-lopez.jpg" alt="Alejandro Montalvo con el libro Cumple completamente tu ministerio" data-pie="Alejandro Montalvo &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="8"><img src="fotos/foto-3-miguel-cruz.jpg" alt="Jahaziel Cruz con el libro Cumple completamente tu ministerio" data-pie="Jahaziel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="9"><img src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Hermana con blusa roja y el libro Cumple completamente tu ministerio" data-pie="Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="9"><img src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Jennifer Centurión con el libro Cumple completamente tu ministerio" data-pie="Jennifer Centuri&oacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
         </div>
       </div>
       <button class="flecha izq" id="btn-ant" aria-label="Foto anterior">&#8249;</button>
@@ -363,9 +362,38 @@ let pos = 1; // posición en la pista: 0 y 11 son clones, 1..10 son las fotos re
 let temporizadorCarrusel = null;
 let luzAbierta = false;
 
-function anchoDiapo() { return ventana.clientWidth * 0.84; }
+function anchoDiapo() { return reales[0].offsetWidth || ventana.clientWidth * 0.84; }
 // Posición de desplazamiento que centra la diapositiva de la posición p.
-function desplazamiento(p) { return p * anchoDiapo(); }
+// CAUSA REAL DEL FALLO ANTERIOR (verificado en Chromium real): el CSS pone
+// cada diapositiva a 84% de la CAJA DE CONTENIDO de la pista (711 px con la
+// ventana a 1008 px), pero el JS suponía 84% del ANCHO DE LA VENTANA (847 px).
+// La pista mide lo mismo que la ventana, así que los porcentajes se resolvían
+// contra bases distintas: el código pedía desplazar hasta 8467 px para la
+// última foto y 9314 px para el clon, pero el máximo desplazamiento real era
+// 7608 px (scrollWidth 8616 - 1008). El navegador recortaba el desplazamiento
+// a 7608, el scroll nunca llegaba a la última foto ni al clon, el avance
+// automático se quedaba pidiendo lo mismo para siempre (el carrusel se
+// "paralizaba" en la foto de Jahaziel) y el botón "siguiente" tampoco movía
+// nada. Además el snap arrastraba el scroll a centros que el código no
+// esperaba, así que el pie calculado desde scrollLeft no coincidía con la
+// foto y se saltaba fotos. Por eso el ancho de cada diapositiva se fija AHORA
+// EN PÍXELES (0.84 × ancho de la ventana), medido en vivo, para que el
+// diseño real coincida exactamente con lo que el código calcula: con 847 px
+// por foto el máximo desplazamiento es 9317 px y el clon queda alcanzable.
+function medirCarrusel() {
+  const w = ventana.clientWidth * 0.84;
+  pista.querySelectorAll('.diapositiva').forEach(function (d) {
+    d.style.flexBasis = w + 'px';
+  });
+}
+// Posición de desplazamiento que centra la diapositiva de la posición p,
+// calculada desde la geometría MEDIDA (relleno real de la pista + ancho real
+// de la diapositiva), no desde un porcentaje supuesto.
+function desplazamiento(p) {
+  const pad = parseFloat(getComputedStyle(pista).paddingLeft) || 0;
+  const w = anchoDiapo();
+  return pad + p * w + w / 2 - ventana.clientWidth / 2;
+}
 function actualizarPuntosYPie() {
   puntos.forEach(function (p, j) { p.classList.toggle('activo', j === real); });
   pie.textContent = reales[real].querySelector('img').getAttribute('data-pie');
@@ -432,10 +460,20 @@ function mostrar(i, suave, manual) {
   if (suave && Math.abs(ventana.scrollLeft - destinoScroll) >= 1) {
     desplazando = true;
     // Vigilancia: si el fin del desplazamiento no llegara nunca (pestaña
-    // oculta, navegador que no dispara scrollend), el candado se libera solo
-    // a los 5 s para que el carrusel no se quede parado para siempre.
+    // oculta, navegador que no dispara scrollend ni eventos de scroll), el
+    // candado se libera solo a los 5 s para que el carrusel no se quede
+    // parado para siempre: si el desplazamiento lleva quieto se normaliza
+    // (salto del clon si hace falta); si siguiera moviéndose, se libera el
+    // candado a la fuerza y se programa el siguiente avance.
     clearTimeout(candadoSeguridad);
-    candadoSeguridad = setTimeout(function () { if (desplazando) normalizar(); }, 5000);
+    candadoSeguridad = setTimeout(function () {
+      if (!desplazando) return;
+      if (Date.now() - ultimoScroll > 300) normalizar();
+      else {
+        desplazando = false;
+        if (autoActivo && !luzAbierta) programarAvance(1000);
+      }
+    }, 5000);
   }
   // El pie del destino se pone en el mismo momento en que se ordena el
   // desplazamiento (desde su data-pie, no desde ningún observador). El
@@ -475,17 +513,35 @@ function normalizar() {
 }
 ventana.addEventListener('scrollend', normalizar);
 // Un solo manejador de desplazamiento: sincroniza pie y punto con la foto
-// centrada (como mucho una vez por fotograma) y, como respaldo por si el
-// navegador no dispara scrollend, normaliza 180 ms después de que el
-// desplazamiento se detiene (salto del clon a la foto real).
+// centrada (como mucho una vez por fotograma). Como respaldo por si el
+// navegador no dispara scrollend, se normaliza cuando el desplazamiento lleva
+// QUIETO: dos lecturas iguales de scrollLeft separadas 120 ms. Antes era un
+// temporizador fijo de 180 ms que se disparaba A MITAD del desplazamiento
+// suave (los eventos de scroll llegan en ráfagas y hay pausas de más de
+// 180 ms mientras el snap desacelera): normalizar a mitad de camino ponía el
+// pie de la foto intermedia, liberaba el candado antes de tiempo y programaba
+// el siguiente avance encima del desplazamiento en curso, lo que saltaba
+// fotos y dejaba el pie desfasado.
 let temporizadorScroll = null;
+let ultimoScroll = 0;
+function verificarAsentado() {
+  const sl1 = ventana.scrollLeft;
+  setTimeout(function () {
+    if (Math.abs(ventana.scrollLeft - sl1) < 1) normalizar();
+    else {
+      clearTimeout(temporizadorScroll);
+      temporizadorScroll = setTimeout(verificarAsentado, 200);
+    }
+  }, 120);
+}
 ventana.addEventListener('scroll', function () {
+  ultimoScroll = Date.now();
   if (!rafPendiente) {
     rafPendiente = true;
     requestAnimationFrame(sincronizarDesdeScroll);
   }
   clearTimeout(temporizadorScroll);
-  temporizadorScroll = setTimeout(normalizar, 180);
+  temporizadorScroll = setTimeout(verificarAsentado, 200);
 });
 // El avance automático NO usa setInterval: un intervalo fijo se dispara aunque
 // el desplazamiento anterior siga en curso, y eso era lo que saltaba fotos.
@@ -520,11 +576,13 @@ document.addEventListener('visibilitychange', function () {
   if (document.hidden) { autoActivo = false; pararAuto(); }
   else { autoActivo = true; reiniciarAuto(); intentarMusica(); }
 });
-// Si cambia el tamaño de la ventana, recentrar la foto actual.
+// Si cambia el tamaño de la ventana, volver a medir el ancho de las fotos
+// (en píxeles) y recentrar la foto actual.
 let temporizadorTam = null;
 window.addEventListener('resize', function () {
   clearTimeout(temporizadorTam);
   temporizadorTam = setTimeout(function () {
+    medirCarrusel();
     ventana.scrollTo({ left: desplazamiento(pos), behavior: 'auto' });
   }, 150);
 });
@@ -730,6 +788,7 @@ document.addEventListener('pointerdown', arrancarEnInteraccion);
 document.addEventListener('keydown', arrancarEnInteraccion);
 actualizarBotonMusica();
 
+medirCarrusel();
 mostrar(0, false);
 programarAvance(3000);
 </script>
