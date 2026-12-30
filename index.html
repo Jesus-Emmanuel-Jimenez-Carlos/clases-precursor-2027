@@ -21,7 +21,7 @@
     background: linear-gradient(90deg, #0b5cab, #7cc0f5); border-radius: 3px; }
   .subtitulo { font-size: 19px; font-weight: 700; margin: 0 0 4px; color: #0b2f6b; }
   .tema { font-size: 17px; margin: 10px 0 2px; }
-  .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; color: #0b5cab; }
+  .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; color: #0b2f6b; }
   h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px; color: #0b2f6b;
     border-bottom: 2px solid #7cc0f5; padding-bottom: 6px; }
   h2::before { content: ""; display: inline-block; width: 11px; height: 11px;
@@ -92,12 +92,17 @@
   .nota-musica { font-size: 13.5px; color: #3c4c63; text-align: center; margin: 6px 0 0; }
   /* Visor de foto (lightbox, estilo Facebook, con zoom) */
   .visor { position: fixed; inset: 0; background: rgba(4, 18, 38, .94); z-index: 50;
-    display: flex; align-items: center; justify-content: center; padding: 18px; }
+    display: flex; align-items: center; justify-content: center; padding: 18px;
+    overflow: hidden; /* la pantalla es el único límite de la foto ampliada */ }
   .visor[hidden] { display: none; }
   .visor-marco { position: relative; max-width: 94vw; width: 100%; display: flex;
     flex-direction: column; align-items: center; }
+  /* Sin overflow: el zoom escala LA FOTO EN SÍ (transform sobre la imagen) y la
+     imagen ampliada se mueve libremente; solo la pantalla la limita. Antes este
+     contenedor tenía overflow: hidden y la foto crecía recortada dentro de una
+     caja, como si se agrandara y se achicara dentro de un marco. */
   .visor-foto { width: 100%; display: flex; align-items: center; justify-content: center;
-    overflow: hidden; touch-action: none; }
+    touch-action: none; }
   .visor-foto img { display: block; margin: 0 auto; max-width: 94vw; max-height: 78vh;
     width: auto; height: auto; background: #000; cursor: grab; will-change: transform; }
   .visor-foto img.arrastrando { cursor: grabbing; }
@@ -130,8 +135,6 @@
   .tarjeta-video p { margin: 6px 0 10px; font-size: 15px; color: #3c4c63; }
   .preg { font-style: italic; }
   .preg strong { color: #0b5cab; font-style: normal; }
-  .nota-final { background: #eaf3fe; border-left: 4px solid #0b5cab; border-radius: 6px;
-    padding: 10px 14px; margin-top: 16px; font-size: 15.5px; }
   .pie { margin-top: 34px; font-size: 14px; color: #3c4c63; border-top: 1px solid #bcd8f7;
     padding-top: 12px; }
   /* Escritorio y pantallas grandes */
@@ -182,13 +185,7 @@
   <h1>Clases de precursor</h1>
   <p class="subtitulo">Reuni&oacute;n de los ancianos con los precursores y misioneros 2026-2027</p>
   <p class="tema"><strong>Tema:</strong> Ser precursores nos da estabilidad en tiempos inciertos (Col 1:23)</p>
-  <p class="fecha">Viernes 22 de enero de 2027</p>
-
-  <div class="descarga">
-    <h3>Opciones de descarga</h3>
-    <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
-    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
-  </div>
+  <p class="fecha">VIERNES 22 DE ENERO DE 2027 &middot; 4:00 P.M. &middot; SAL&Oacute;N DEL REINO</p>
 
   <section class="temporizador" aria-label="Cuenta regresiva">
     <div class="etiqueta">Falta para el inicio de la escuela de precursores</div>
@@ -198,7 +195,7 @@
       <div class="celda"><div class="num" id="cd-min">--</div><div class="lbl">minutos</div></div>
       <div class="celda"><div class="num" id="cd-seg">--</div><div class="lbl">segundos</div></div>
     </div>
-    <p class="nota-hora">4:00 p.m. &middot; Sal&oacute;n del Reino</p>
+    <p class="nota-hora">viernes 22 de enero de 2027 &middot; 4:00 p.m. &middot; Sal&oacute;n del Reino</p>
   </section>
 
   <section class="participantes" aria-label="Participantes">
@@ -220,7 +217,7 @@
           <div class="diapositiva" data-i="1"><img src="fotos/foto-06-grupo-reunion-especial-2027.jpg" alt="Grupo de precursores en la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Congregaci&oacute;n Iturbide-Mapachapa" draggable="false"></div>
           <div class="diapositiva" data-i="2"><img src="fotos/foto-07-salon-lleno-reunion-especial.jpg" alt="Sal&oacute;n lleno durante la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Cto. Ver-26" draggable="false"></div>
           <div class="diapositiva" data-i="3"><img src="fotos/foto-08-yarely-ramirez.jpg" alt="Wendy Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Wendy Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="4"><img src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Dami&aacute;n con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Dami&aacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="4"><img src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Durán con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Durán &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="5"><img src="fotos/foto-10-juana-galvez.jpg" alt="Juana G&aacute;lvez con el libro Cumple completamente tu ministerio" data-pie="Juana G&aacute;lvez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="6"><img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail Osorio con el libro Cumple completamente tu ministerio" data-pie="Abigail Osorio &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="7"><img src="fotos/foto-2-montalvo-lopez.jpg" alt="Alejandro Montalvo con el libro Cumple completamente tu ministerio" data-pie="Alejandro Montalvo &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
@@ -250,6 +247,13 @@
   </div>
 
   <h2>Programa</h2>
+
+  <div class="descarga">
+    <h3>Opciones de descarga</h3>
+    <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
+    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
+  </div>
+
   <div class="programa">
     <div class="punto">
       <div class="tarjeta-video">
@@ -303,14 +307,6 @@
     <div class="punto">
       <p><strong>NECESIDADES LOCALES (10 mins)</strong></p>
     </div>
-  </div>
-
-  <div class="nota-final"><strong>Nota:</strong> Cada quien va a hacer su propia investigaci&oacute;n.</div>
-
-  <div class="descarga">
-    <h3>Opciones de descarga</h3>
-    <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
-    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
   </div>
 
   <p class="pie">Congregaci&oacute;n Iturbide-Mapachapa &middot; Clases de precursor &middot; Viernes 22 de enero de 2027<br>
@@ -377,33 +373,76 @@ function actualizarPuntosYPie() {
 reales.forEach(function (_, i) {
   const b = document.createElement('button');
   b.setAttribute('aria-label', 'Ir a la foto ' + (i + 1));
-  b.addEventListener('click', function () { mostrar(i, true); reiniciarAuto(); });
+  b.addEventListener('click', function () { mostrar(i, true, true); reiniciarAuto(); });
   puntosBox.appendChild(b);
 });
 const puntos = Array.from(puntosBox.children);
-// El pie de foto se toma de la diapositiva que REALMENTE está centrada en la
-// ventana (IntersectionObserver), nunca de la aritmética de scrollLeft: así el
-// nombre que se ve debajo es siempre el de la foto que se está viendo.
-const observador = new IntersectionObserver(function (entradas) {
-  let mejor = null;
-  let mejorRatio = 0;
-  entradas.forEach(function (en) {
-    if (en.intersectionRatio > mejorRatio) { mejorRatio = en.intersectionRatio; mejor = en.target; }
-  });
-  if (mejor && mejorRatio > 0.5) {
-    const idx = parseInt(mejor.getAttribute('data-i'), 10);
-    if (!isNaN(idx) && idx !== real) {
-      real = idx;
-      pos = idx + 1;
-      actualizarPuntosYPie();
-    }
+// El pie de foto y el punto se derivan SIEMPRE de la posición real de
+// desplazamiento (scrollLeft), nunca de un IntersectionObserver.
+// CAUSA DEL DEFECTO ANTERIOR: el observador entregaba sus avisos de forma
+// asíncrona y por lotes; durante el desplazamiento suave avisaba primero de
+// la foto que SALÍA (su proporción cayendo por 0.75) y volvía a poner el pie
+// de esa foto, un paso atrás, y el aviso de la foto que entraba llegaba
+// tarde (con scroll-snap el desplazamiento es lento y el pie quedaba atrás
+// gran parte de cada ciclo de 3 s). Además la comparación era `> 0.5` en
+// sentido estricto, así que el cruce exacto por 0.5 no actualizaba nada.
+// Por eso el observador se eliminó por completo: ninguna actualización
+// asíncrona puede volver a poner un pie desfasado. La fuente de verdad es
+// scrollLeft, que nunca va por detrás de la foto que se está viendo.
+let rafPendiente = false;
+// Diapositiva más cercana al centro según la posición actual de desplazamiento.
+function indiceDesdeScroll() {
+  const p = Math.max(0, Math.min(TOTAL + 1, Math.round(ventana.scrollLeft / anchoDiapo())));
+  return { p: p, r: (((p - 1) % TOTAL) + TOTAL) % TOTAL };
+}
+// Sincroniza pie y punto con la foto que realmente está centrada en la
+// ventana. Se ejecuta como mucho una vez por fotograma durante cualquier
+// desplazamiento (manual o automático): el pie sigue a la foto sin retraso.
+function sincronizarDesdeScroll() {
+  rafPendiente = false;
+  const s = indiceDesdeScroll();
+  pos = s.p;
+  if (s.r !== real) { real = s.r; actualizarPuntosYPie(); }
+}
+// Candado: mientras un desplazamiento suave está en curso no se ordena otro.
+// Sin él, el avance automático (o un clic rápido) interrumpía el desplazamiento
+// anterior a mitad de camino y el carrusel se saltaba una foto (p. ej. de la 3
+// a la 5). Un avance manual pedido durante un desplazamiento queda guardado
+// (solo el último) y se ejecuta al terminar el desplazamiento en curso.
+let desplazando = false;
+let pendiente = null; // índice destino de un avance manual en espera
+let candadoSeguridad = null;
+function mostrar(i, suave, manual) {
+  const destino = ((i % TOTAL) + TOTAL) % TOTAL;
+  if (desplazando && suave) {
+    if (manual) pendiente = destino;
+    return;
   }
-}, { root: ventana, threshold: [0, 0.25, 0.5, 0.75, 1] });
-pista.querySelectorAll('.diapositiva').forEach(function (d) { observador.observe(d); });
-function mostrar(i, suave) {
-  real = ((i % TOTAL) + TOTAL) % TOTAL;
-  pos = real + 1;
-  ventana.scrollTo({ left: desplazamiento(pos), behavior: suave ? 'smooth' : 'auto' });
+  // Ir al destino por el camino corto: al cruzar del final al principio (o al
+  // revés) se pasa por el clon, no por todas las fotos. El clon hace que el
+  // bucle fluya siempre hacia adelante: de la última foto se avanza un paso al
+  // clon de la primera (misma imagen) y el salto de vuelta a la primera real
+  // es instantáneo e invisible; nunca se ve un rebobinado.
+  let destinoPos = destino + 1;
+  if (destino === 0 && real === TOTAL - 1) destinoPos = TOTAL + 1; // clon de la primera
+  else if (destino === TOTAL - 1 && real === 0) destinoPos = 0; // clon de la última
+  real = destino;
+  pos = destinoPos;
+  const destinoScroll = desplazamiento(pos);
+  if (suave && Math.abs(ventana.scrollLeft - destinoScroll) >= 1) {
+    desplazando = true;
+    // Vigilancia: si el fin del desplazamiento no llegara nunca (pestaña
+    // oculta, navegador que no dispara scrollend), el candado se libera solo
+    // a los 5 s para que el carrusel no se quede parado para siempre.
+    clearTimeout(candadoSeguridad);
+    candadoSeguridad = setTimeout(function () { if (desplazando) normalizar(); }, 5000);
+  }
+  // El pie del destino se pone en el mismo momento en que se ordena el
+  // desplazamiento (desde su data-pie, no desde ningún observador). El
+  // manejador de desplazamiento lo reconcilia en el siguiente fotograma con
+  // la foto que realmente está centrada, así que el pie nunca queda atrás ni
+  // adelante más de un fotograma: sigue a la foto, no a un aviso tardío.
+  ventana.scrollTo({ left: destinoScroll, behavior: suave ? 'smooth' : 'auto' });
   actualizarPuntosYPie();
 }
 // Tras un desplazamiento, si caímos en un clon, saltamos sin animación a la
@@ -421,28 +460,65 @@ function normalizar() {
   }
   const r = (((pos - 1) % TOTAL) + TOTAL) % TOTAL;
   if (r !== real) { real = r; actualizarPuntosYPie(); }
+  // El desplazamiento terminó: se libera el candado. Si un avance manual
+  // quedó en espera, se ejecuta ahora (uno solo, el último pedido).
+  desplazando = false;
+  if (pendiente !== null) {
+    const pte = pendiente;
+    pendiente = null;
+    mostrar(pte, true);
+    return; // el siguiente avance automático se programa al terminar este desplazamiento
+  }
+  // El siguiente avance automático se programa 3 s después de que termina el
+  // desplazamiento, nunca encima del anterior.
+  if (autoActivo && !luzAbierta) programarAvance(3000);
 }
 ventana.addEventListener('scrollend', normalizar);
-// Respaldo por si el navegador no dispara scrollend.
+// Un solo manejador de desplazamiento: sincroniza pie y punto con la foto
+// centrada (como mucho una vez por fotograma) y, como respaldo por si el
+// navegador no dispara scrollend, normaliza 180 ms después de que el
+// desplazamiento se detiene (salto del clon a la foto real).
 let temporizadorScroll = null;
 ventana.addEventListener('scroll', function () {
+  if (!rafPendiente) {
+    rafPendiente = true;
+    requestAnimationFrame(sincronizarDesdeScroll);
+  }
   clearTimeout(temporizadorScroll);
   temporizadorScroll = setTimeout(normalizar, 180);
 });
+// El avance automático NO usa setInterval: un intervalo fijo se dispara aunque
+// el desplazamiento anterior siga en curso, y eso era lo que saltaba fotos.
+// Cada avance se programa 3 s después de que termina el desplazamiento
+// anterior (o 3 s después de una interacción manual): exactamente una foto por
+// ciclo, sin solapamientos ni saltos.
+let autoActivo = true;
 function pararAuto() {
-  if (temporizadorCarrusel) { clearInterval(temporizadorCarrusel); temporizadorCarrusel = null; }
+  if (temporizadorCarrusel) { clearTimeout(temporizadorCarrusel); temporizadorCarrusel = null; }
+}
+function programarAvance(ms) {
+  pararAuto();
+  if (!autoActivo || luzAbierta) return;
+  temporizadorCarrusel = setTimeout(avanzarAuto, ms);
+}
+function avanzarAuto() {
+  temporizadorCarrusel = null;
+  if (!autoActivo || luzAbierta) return;
+  if (desplazando) { programarAvance(400); return; } // el anterior sigue: esperar, no saltar
+  mostrar(real + 1, true);
+  programarAvance(4200); // vigilancia: si el fin del desplazamiento no programara el siguiente, este lo hace; normalizar lo sustituye por 3000 ms al terminar el desplazamiento
 }
 function reiniciarAuto() {
   pararAuto();
   if (luzAbierta) return;
-  // Exactamente 3 segundos entre fotos.
-  temporizadorCarrusel = setInterval(function () { mostrar(real + 1, true); }, 3000);
+  programarAvance(3000);
 }
-document.getElementById('btn-ant').addEventListener('click', function () { mostrar(real - 1, true); reiniciarAuto(); });
-document.getElementById('btn-sig').addEventListener('click', function () { mostrar(real + 1, true); reiniciarAuto(); });
+document.getElementById('btn-ant').addEventListener('click', function () { mostrar(real - 1, true, true); reiniciarAuto(); });
+document.getElementById('btn-sig').addEventListener('click', function () { mostrar(real + 1, true, true); reiniciarAuto(); });
 // Pausar el avance automático cuando la pestaña no se ve.
 document.addEventListener('visibilitychange', function () {
-  if (document.hidden) pararAuto(); else reiniciarAuto();
+  if (document.hidden) { autoActivo = false; pararAuto(); }
+  else { autoActivo = true; reiniciarAuto(); intentarMusica(); }
 });
 // Si cambia el tamaño de la ventana, recentrar la foto actual.
 let temporizadorTam = null;
@@ -627,13 +703,27 @@ btnMusica.addEventListener('click', function () {
     audio.pause();
   }
 });
-// Autoplay por defecto al abrir la página. Si el navegador lo bloquea, la
-// música arranca con la primera interacción (clic, toque o tecla), salvo que
-// la persona ya la haya silenciado a propósito.
-audio.play().catch(function () {});
+// Autoplay por defecto al abrir la página. Los navegadores modernos bloquean
+// el sonido automático hasta que el visitante interactúa con la página (o el
+// sitio tiene suficiente "índice de interacción con medios"), así que se
+// reintenta cada segundo durante 20 s por si el navegador lo permite en algún
+// momento, y la música arranca con la primera interacción (clic, toque o
+// tecla) como respaldo, salvo que la persona ya la haya silenciado a propósito.
+let intentosMusica = 0;
+function intentarMusica() {
+  if (silenciadoPorUsuario || !audio.paused) return;
+  audio.play().then(function () {
+    // Sonando: los eventos play/playing actualizan el botón.
+  }).catch(function () {
+    intentosMusica++;
+    if (intentosMusica < 20) setTimeout(intentarMusica, 1000);
+  });
+}
+intentarMusica();
 function arrancarEnInteraccion() {
   if (!silenciadoPorUsuario && audio.paused) {
-    audio.play().catch(function () {});
+    intentosMusica = 0;
+    intentarMusica();
   }
 }
 document.addEventListener('pointerdown', arrancarEnInteraccion);
@@ -641,7 +731,7 @@ document.addEventListener('keydown', arrancarEnInteraccion);
 actualizarBotonMusica();
 
 mostrar(0, false);
-reiniciarAuto();
+programarAvance(3000);
 </script>
 </body>
 </html>
