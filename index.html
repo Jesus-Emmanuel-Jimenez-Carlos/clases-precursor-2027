@@ -142,8 +142,20 @@
     background: #fff; color: #0b2f6b; font-size: 22px; font-weight: 800; line-height: 1;
     cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.6); }
   .visor-pie { color: #eaf3fe; font-size: 15px; text-align: center; padding: 12px 4px 0; }
-  /* Temario */
-  .programa .punto { margin-bottom: 18px; }
+  /* Temario: misma jerarquía con viñetas que el PDF — el punto principal como
+     viñeta (•) y cada pregunta como subpunto indentado (○), para que se lea
+     más fácil. Los puntos que no tienen texto propio (solo la tarjeta de
+     video o solo preguntas) no llevan viñeta flotando: sus preguntas se
+     indentan lo mismo para quedar alineadas con las demás. */
+  .programa .punto { position: relative; padding-left: 24px; margin-bottom: 18px; }
+  .programa .punto.con-vineta::before { content: "\2022"; position: absolute; left: 2px; top: -2px;
+    color: #0b5cab; font-size: 22px; line-height: 1.2; }
+  .programa .punto.sin-vineta { padding-left: 0; }
+  .programa .punto .preg { position: relative; padding-left: 22px; }
+  .programa .punto .preg::before { content: "\25CB"; position: absolute; left: 0; top: 2px;
+    color: #7aa7d9; font-size: 13px; }
+  .programa .punto.sin-vineta .preg { padding-left: 46px; }
+  .programa .punto.sin-vineta .preg::before { left: 24px; }
   .programa .punto p { margin: 5px 0; }
   /* En pantallas anchas el texto corrido del programa va en medida cómoda
      para leer (80 caracteres); las tarjetas de video y los demás bloques
@@ -282,7 +294,7 @@
   </div>
 
   <div class="programa">
-    <div class="punto">
+    <div class="punto sin-vineta">
       <div class="tarjeta-video">
         <a class="mini-video" href="https://www.jw.org/es/testigos-de-jehov%C3%A1/experiencias/biblia-cambia-vidas/Encontraron-una-perla-muy-valiosa/" target="_blank" rel="noopener" aria-label="Ver el video Encontraron una perla muy valiosa en jw.org"><img src="https://cms-imgp.jw-cdn.org/img/p/501000009/univ/art/501000009_univ_wss_lg.jpg" alt="Miniatura del video Encontraron una perla muy valiosa"><span class="play"><span>&#9654;</span></span></a>
         <div class="video-info">
@@ -294,14 +306,14 @@
       <p class="preg"><strong>1.</strong> &iquest;De qu&eacute; maneras te beneficia como precursor meditar en las valiosas verdades de la Biblia?</p>
       <p class="preg"><strong>2.</strong> &iquest;Por qu&eacute; es bueno pensar tambi&eacute;n en c&oacute;mo han beneficiado a nuestros hermanos?</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p>La preparaci&oacute;n para el ministerio refuerza las verdades b&iacute;blicas en nuestro coraz&oacute;n <span class="lee">[lee Romanos 2:21]</span> (w13 15/9 28 p&aacute;rr. 6).</p>
       <p class="preg"><strong>3.</strong> &iquest;C&oacute;mo te ha beneficiado prepararte para el ministerio?</p>
     </div>
-    <div class="punto">
+    <div class="punto sin-vineta">
       <p class="preg"><strong>4.</strong> &iquest;C&oacute;mo te ha beneficiado mantener una rutina espiritual constante y aplicar la preparaci&oacute;n adicional que has recibido?</p>
     </div>
-    <div class="punto">
+    <div class="punto sin-vineta">
       <div class="tarjeta-video">
         <a class="mini-video" href="https://www.jw.org/es/biblioteca/videos/?appLanguage=S&amp;item=pub-jwbcov24_17_VIDEO" target="_blank" rel="noopener" aria-label="Ver el video Las buenas noticias vencen a las malas noticias en jw.org"><img src="https://cms-imgp.jw-cdn.org/img/p/jwbcov24/univ/art/jwbcov24_univ_wss_17_lg.jpg" alt="Miniatura del video Las buenas noticias vencen a las malas noticias"><span class="play"><span>&#9654;</span></span></a>
         <div class="video-info">
@@ -312,26 +324,26 @@
       </div>
       <p class="preg"><strong>5.</strong> &iquest;C&oacute;mo ha fortalecido tu fe el precursorado? <em class="cita">(Sl 66:19, 20)</em>.</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p>Cuando vemos c&oacute;mo mejora la vida de las personas al aplicar los principios b&iacute;blicos, valoramos m&aacute;s la sabidur&iacute;a de Dios <em class="cita">(Is 48:17, 18)</em>.</p>
       <p class="preg"><strong>6.</strong> &iquest;C&oacute;mo te ha acercado m&aacute;s a Jehov&aacute; el precursorado?</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p>Al priorizar el ministerio, organizamos nuestra vida en torno a las actividades espirituales y evitamos desperdiciar el tiempo <em class="cita">(1Co 9:26)</em>.</p>
       <p class="preg"><strong>7.</strong> &iquest;Por qu&eacute; es importante mantener un horario constante?</p>
       <p class="preg"><strong>8.</strong> &iquest;C&oacute;mo te ha beneficiado darle prioridad al ministerio?</p>
       <p class="preg"><strong>9.</strong> &iquest;C&oacute;mo podemos aprovechar el tiempo en el ministerio?</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p>El precursorado tambi&eacute;n nos ayuda a evitar que los problemas personales nos abrumen <span class="lee">[lee Mateo 6:25-34]</span>.</p>
       <p class="preg"><strong>10.</strong> &iquest;Por qu&eacute; es importante mantener una vida sencilla?</p>
       <p class="preg"><strong>11.</strong> &iquest;C&oacute;mo lo consigues?</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p>Participar frecuentemente con otros en el ministerio nos anima y mejora nuestras habilidades <em class="cita">(Pr 13:20; 27:17)</em>.</p>
       <p class="preg"><strong>12.</strong> &iquest;C&oacute;mo te ha animado y fortalecido salir a predicar con otros?</p>
     </div>
-    <div class="punto">
+    <div class="punto con-vineta">
       <p><strong>NECESIDADES LOCALES (10 mins)</strong></p>
     </div>
   </div>
