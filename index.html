@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clases de precursor — 22 de enero de 2027</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #efefef; color: #111;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.55; }
+  a { color: #0b5cab; }
+  .columna { max-width: 780px; margin: 0 auto; background: #fff;
+    padding: 28px 28px 40px; box-shadow: 0 0 12px rgba(0,0,0,.12); }
+  .banda { height: 9px; background: #c9a227; margin: -28px -28px 20px; }
+  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0 0 6px; }
+  .subtitulo { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+  .tema { font-size: 17px; margin: 10px 0 2px; }
+  .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; }
+  h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px;
+    border-bottom: 2px solid #c9a227; padding-bottom: 6px; }
+  .descarga { border: 1px solid #d8d8d8; background: #faf8f1; padding: 16px 18px; margin: 20px 0; }
+  .descarga h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
+  .descarga p { margin: 0 0 12px; font-size: 15px; color: #444; }
+  .btn { display: inline-block; background: #c9a227; color: #111 !important; font-weight: 700;
+    text-decoration: none; padding: 12px 22px; border-radius: 4px; font-size: 17px; }
+  .btn:hover { background: #b8931f; }
+  .btn-video { background: #0b5cab; color: #fff !important; padding: 10px 18px; font-size: 16px; }
+  .btn-video:hover { background: #094c8f; }
+  /* Temporizador */
+  .temporizador { text-align: center; background: #faf8f1; border: 1px solid #e3d9b0;
+    padding: 18px 12px; margin: 20px 0; }
+  .temporizador .etiqueta { font-size: 15px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; margin-bottom: 10px; }
+  .reloj { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .celda { min-width: 76px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px 6px; }
+  .celda .num { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .celda .lbl { font-size: 13px; color: #555; margin-top: 4px; }
+  .nota-hora { font-size: 14px; color: #555; margin: 10px 0 0; }
+  /* Carrusel */
+  .carrusel { position: relative; margin: 8px 0 4px; background: #111; border-radius: 4px; overflow: hidden; }
+  .carrusel .marco { position: relative; width: 100%; aspect-ratio: 4 / 3; }
+  .carrusel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    background: #111; opacity: 0; transition: opacity .6s ease; }
+  .carrusel img.activa { opacity: 1; }
+  .flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    background: rgba(0,0,0,.55); color: #fff; border: none; font-size: 26px; line-height: 1;
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+  .flecha:hover { background: rgba(0,0,0,.8); }
+  .flecha.izq { left: 10px; } .flecha.der { right: 10px; }
+  .pie-foto { background: #111; color: #eee; font-size: 15px; text-align: center; padding: 10px 12px; min-height: 44px; }
+  .puntos { text-align: center; padding: 10px 0 2px; background: #fff; }
+  .puntos button { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #999;
+    background: #ddd; margin: 0 4px; padding: 0; cursor: pointer; }
+  .puntos button.activo { background: #c9a227; border-color: #c9a227; }
+  /* Temario */
+  .programa .punto { margin-bottom: 18px; }
+  .programa .punto p { margin: 5px 0; }
+  .tarjeta-video { background: #f4f1e6; border-left: 4px solid #c9a227; padding: 12px 14px; margin: 8px 0 4px; }
+  .tarjeta-video strong { font-size: 17px; }
+  .tarjeta-video .duracion { display: inline-block; background: #111; color: #fff; font-size: 13px;
+    font-weight: 700; border-radius: 3px; padding: 1px 7px; margin-left: 6px; }
+  .tarjeta-video p { margin: 6px 0 10px; font-size: 15px; color: #333; }
+  .tarjeta-video .ayuda { font-size: 13.5px; color: #555; margin: 8px 0 0; }
+  .preg { font-style: italic; }
+  .nota-final { background: #f4f4f4; padding: 10px 14px; margin-top: 16px; font-size: 15.5px; }
+  .pie { margin-top: 34px; font-size: 14px; color: #666; border-top: 1px solid #ddd; padding-top: 12px; }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    .columna { padding: 20px 16px 32px; }
+    .banda { margin: -20px -16px 16px; }
+    h1 { font-size: 27px; }
+    .subtitulo { font-size: 17px; }
+    .celda { min-width: 64px; }
+    .celda .num { font-size: 28px; }
+    .carrusel .marco { aspect-ratio: 3 / 3.4; }
+    .flecha { width: 38px; height: 38px; font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+<main class="columna">
+  <div class="banda"></div>
+  <h1>Clases de precursor</h1>
+  <p class="subtitulo">Reuni&oacute;n de los ancianos con los precursores y misioneros 2026-2027</p>
+  <p class="tema"><strong>Tema:</strong> Ser precursores nos da estabilidad en tiempos inciertos (Col 1:23)</p>
+  <p class="fecha">Viernes 22 de enero de 2027</p>
+
+  <div class="descarga">
+    <h3>Opciones de descarga</h3>
+    <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
+    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
+  </div>
+
+  <section class="temporizador" aria-label="Cuenta regresiva">
+    <div class="etiqueta">Falta para el inicio de la escuela de precursores</div>
+    <div class="reloj">
+      <div class="celda"><div class="num" id="cd-dias">--</div><div class="lbl">d&iacute;as</div></div>
+      <div class="celda"><div class="num" id="cd-horas">--</div><div class="lbl">horas</div></div>
+      <div class="celda"><div class="num" id="cd-min">--</div><div class="lbl">minutos</div></div>
+      <div class="celda"><div class="num" id="cd-seg">--</div><div class="lbl">segundos</div></div>
+    </div>
+    <p class="nota-hora">Fecha provisional: viernes 22 de enero de 2027 &middot; La hora exacta de inicio y el lugar se confirmar&aacute;n.</p>
+  </section>
+
+  <h2>Nuestros precursores</h2>
+  <div class="carrusel" id="carrusel">
+    <div class="marco" id="marco">
+      <img class="activa" src="fotos/foto-05-grupo-marco-precursores.jpg" alt="Grupo de precursores con marco decorativo" data-pie="Queridos precursores: Jehov&aacute; bendiga su fiel servicio">
+      <img src="fotos/foto-06-grupo-reunion-especial-2027.jpg" alt="Grupo de precursores en la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Congregaci&oacute;n Iturbide-Mapachapa">
+      <img src="fotos/foto-07-salon-lleno-reunion-especial.jpg" alt="Sal&oacute;n lleno durante la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Cto. Ver-26">
+      <img src="fotos/foto-08-yarely-ramirez.jpg" alt="Yarely Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Yarely Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Dami&aacute;n con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Dami&aacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-10-juana-galvez.jpg" alt="Juana G&aacute;lvez con el libro Cumple completamente tu ministerio" data-pie="Juana G&aacute;lvez &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail con el libro Cumple completamente tu ministerio" data-pie="Abigail &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-2-montalvo-lopez.jpg" alt="Montalvo L&oacute;pez con el libro Cumple completamente tu ministerio" data-pie="Montalvo L&oacute;pez &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-3-miguel-cruz.jpg" alt="Miguel Cruz con el libro Cumple completamente tu ministerio" data-pie="Miguel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026">
+      <img src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Hermana con blusa roja y el libro Cumple completamente tu ministerio" data-pie="Escuela del Servicio de Precursor, diciembre 2026">
+    </div>
+    <button class="flecha izq" id="btn-ant" aria-label="Foto anterior">&#8249;</button>
+    <button class="flecha der" id="btn-sig" aria-label="Foto siguiente">&#8250;</button>
+    <div class="pie-foto" id="pie-foto">Queridos precursores: Jehov&aacute; bendiga su fiel servicio</div>
+  </div>
+  <div class="puntos" id="puntos"></div>
+
+  <h2>Programa</h2>
+  <div class="programa">
+    <div class="punto">
+      <div class="tarjeta-video">
+        <strong>Video: Encontraron &ldquo;una perla muy valiosa&rdquo;</strong><span class="duracion">3:34</span>
+        <p>Dos personas cuentan c&oacute;mo encontraron algo tan valioso que lo dejaron todo por ello.</p>
+        <a class="btn btn-video" href="https://www.jw.org/es/biblioteca/videos/" target="_blank" rel="noopener">Ver video en jw.org</a>
+        <p class="ayuda">Se abre la biblioteca de videos de jw.org; busca el t&iacute;tulo &ldquo;Encontraron una perla muy valiosa&rdquo;.</p>
+      </div>
+      <p class="preg"><strong>1.</strong> &iquest;De qu&eacute; maneras te beneficia como precursor meditar en las valiosas verdades de la Biblia?</p>
+      <p class="preg"><strong>2.</strong> &iquest;Por qu&eacute; es bueno pensar tambi&eacute;n en c&oacute;mo han beneficiado a nuestros hermanos?</p>
+    </div>
+    <div class="punto">
+      <p>La preparaci&oacute;n para el ministerio refuerza las verdades b&iacute;blicas en nuestro coraz&oacute;n [lee Romanos 2:21] (w13 15/9 28 p&aacute;rr. 6).</p>
+      <p class="preg"><strong>3.</strong> &iquest;C&oacute;mo te ha beneficiado prepararte para el ministerio?</p>
+    </div>
+    <div class="punto">
+      <p class="preg"><strong>4.</strong> &iquest;C&oacute;mo te ha beneficiado mantener una rutina espiritual constante y aplicar la preparaci&oacute;n adicional que has recibido?</p>
+    </div>
+    <div class="punto">
+      <div class="tarjeta-video">
+        <strong>Video: Las buenas noticias vencen a las malas noticias. Los sucesos actuales</strong><span class="duracion">1:51</span>
+        <p>C&oacute;mo las buenas noticias del Reino nos ayudan cuando las noticias de este mundo nos agobian.</p>
+        <a class="btn btn-video" href="https://www.jw.org/es/biblioteca/videos/" target="_blank" rel="noopener">Ver video en jw.org</a>
+        <p class="ayuda">Se abre la biblioteca de videos de jw.org; busca el t&iacute;tulo &ldquo;Las buenas noticias vencen a las malas noticias. Los sucesos actuales&rdquo;.</p>
+      </div>
+      <p class="preg"><strong>5.</strong> &iquest;C&oacute;mo ha fortalecido tu fe el precursorado? (Sl 66:19, 20).</p>
+    </div>
+    <div class="punto">
+      <p>Cuando vemos c&oacute;mo mejora la vida de las personas al aplicar los principios b&iacute;blicos, valoramos m&aacute;s la sabidur&iacute;a de Dios (Is 48:17, 18).</p>
+      <p class="preg"><strong>6.</strong> &iquest;C&oacute;mo te ha acercado m&aacute;s a Jehov&aacute; el precursorado?</p>
+    </div>
+    <div class="punto">
+      <p>Al priorizar el ministerio, organizamos nuestra vida en torno a las actividades espirituales y evitamos desperdiciar el tiempo (1Co 9:26).</p>
+      <p class="preg"><strong>7.</strong> &iquest;Por qu&eacute; es importante mantener un horario constante?</p>
+      <p class="preg"><strong>8.</strong> &iquest;C&oacute;mo te ha beneficiado darle prioridad al ministerio?</p>
+      <p class="preg"><strong>9.</strong> &iquest;C&oacute;mo podemos aprovechar el tiempo en el ministerio?</p>
+    </div>
+    <div class="punto">
+      <p>El precursorado tambi&eacute;n nos ayuda a evitar que los problemas personales nos abrumen [lee Mateo 6:25-34].</p>
+      <p class="preg"><strong>10.</strong> &iquest;Por qu&eacute; es importante mantener una vida sencilla?</p>
+      <p class="preg"><strong>11.</strong> &iquest;C&oacute;mo lo consigues?</p>
+    </div>
+    <div class="punto">
+      <p>Participar frecuentemente con otros en el ministerio nos anima y mejora nuestras habilidades (Pr 13:20; 27:17).</p>
+      <p class="preg"><strong>12.</strong> &iquest;C&oacute;mo te ha animado y fortalecido salir a predicar con otros?</p>
+    </div>
+    <div class="punto">
+      <p><strong>NECESIDADES LOCALES (10 mins)</strong></p>
+    </div>
+  </div>
+
+  <div class="nota-final"><strong>Nota:</strong> Cada quien va a hacer su propia investigaci&oacute;n.</div>
+
+  <div class="descarga">
+    <h3>Opciones de descarga</h3>
+    <p>Descarga el programa completo de las clases en PDF para guardarlo o imprimirlo.</p>
+    <a class="btn" href="temario-clases-precursor-2027.pdf" download="temario-clases-precursor-2027.pdf">Descargar temario en PDF</a>
+  </div>
+
+  <p class="pie">Congregaci&oacute;n Iturbide-Mapachapa &middot; Clases de precursor &middot; Viernes 22 de enero de 2027<br>
+  Los videos se ven en jw.org. Las fotos son de la Escuela del Servicio de Precursor y de la Reuni&oacute;n especial con precursores regulares 2027.</p>
+</main>
+<script>
+// Hora de inicio de la escuela de precursores (ajustar cuando se confirme la hora exacta).
+// Formato ISO con zona horaria de Ciudad de M&eacute;xico (UTC-6 en enero).
+const FECHA_INICIO = '2027-01-22T00:00:00-06:00';
+const objetivo = new Date(FECHA_INICIO).getTime();
+function dos(n) { return String(n).padStart(2, '0'); }
+function actualizarReloj() {
+  let d = objetivo - Date.now();
+  if (d <= 0) {
+    document.querySelector('.temporizador .etiqueta').textContent = 'Hoy es el d\u00eda de la escuela de precursores';
+    document.getElementById('cd-dias').textContent = '0';
+    document.getElementById('cd-horas').textContent = '00';
+    document.getElementById('cd-min').textContent = '00';
+    document.getElementById('cd-seg').textContent = '00';
+    return;
+  }
+  const dias = Math.floor(d / 86400000); d -= dias * 86400000;
+  const horas = Math.floor(d / 3600000); d -= horas * 3600000;
+  const min = Math.floor(d / 60000); d -= min * 60000;
+  const seg = Math.floor(d / 1000);
+  document.getElementById('cd-dias').textContent = dias;
+  document.getElementById('cd-horas').textContent = dos(horas);
+  document.getElementById('cd-min').textContent = dos(min);
+  document.getElementById('cd-seg').textContent = dos(seg);
+}
+actualizarReloj();
+setInterval(actualizarReloj, 1000);
+
+// Carrusel
+const fotos = Array.from(document.querySelectorAll('#marco img'));
+const pie = document.getElementById('pie-foto');
+const puntosBox = document.getElementById('puntos');
+let actual = 0, temporizadorCarrusel = null;
+fotos.forEach(function (_, i) {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Ir a la foto ' + (i + 1));
+  b.addEventListener('click', function () { mostrar(i); reiniciarAuto(); });
+  puntosBox.appendChild(b);
+});
+const puntos = Array.from(puntosBox.children);
+function mostrar(i) {
+  actual = (i + fotos.length) % fotos.length;
+  fotos.forEach(function (f, j) { f.classList.toggle('activa', j === actual); });
+  puntos.forEach(function (p, j) { p.classList.toggle('activo', j === actual); });
+  pie.innerHTML = fotos[actual].getAttribute('data-pie');
+}
+function reiniciarAuto() {
+  if (temporizadorCarrusel) clearInterval(temporizadorCarrusel);
+  temporizadorCarrusel = setInterval(function () { mostrar(actual + 1); }, 5000);
+}
+document.getElementById('btn-ant').addEventListener('click', function () { mostrar(actual - 1); reiniciarAuto(); });
+document.getElementById('btn-sig').addEventListener('click', function () { mostrar(actual + 1); reiniciarAuto(); });
+// Deslizar con el dedo en el celular
+let x0 = null;
+const marco = document.getElementById('marco');
+marco.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+marco.addEventListener('touchend', function (e) {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0;
+  if (Math.abs(dx) > 40) { mostrar(actual + (dx < 0 ? 1 : -1)); reiniciarAuto(); }
+  x0 = null;
+}, { passive: true });
+mostrar(0);
+reiniciarAuto();
+</script>
+</body>
+</html>
