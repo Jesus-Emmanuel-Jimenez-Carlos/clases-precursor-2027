@@ -69,6 +69,7 @@
   .ventana::-webkit-scrollbar { display: none; }
   .pista { display: flex; padding: 0 8%; }
   .diapositiva { flex: 0 0 84%; scroll-snap-align: center; aspect-ratio: 4 / 3; background: #0b2f6b; }
+  .espaciador { flex: 0 0 auto; }
   .diapositiva img { width: 100%; height: 100%; object-fit: contain; display: block;
     -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
   .flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
@@ -343,6 +344,24 @@ setInterval(actualizarReloj, 1000);
 // Avance automático cada 3 segundos exactos, con vista previa ("peek") de la
 // foto anterior y la siguiente en los bordes, deslizamiento con el dedo (y
 // con el mouse en computadora) y visor de foto al tocarla.
+//
+// CÓMO SE MIDE LA POSICIÓN (corrección de raíz, ronda 3):
+// Antes las posiciones se calculaban con un porcentaje supuesto (84% del ancho
+// de la ventana) y el pie se sacaba de un índice lógico. Dos defectos:
+// (1) El centro del clon de la primera foto quedaba 0.08 anchos de ventana MÁS
+// ALLÁ del desplazamiento máximo: Chrome no cuenta el relleno derecho de la
+// pista en scrollWidth, así que el bucle dependía de que un redondeo cayera
+// del lado bueno; si el navegador lo redondeaba del otro lado (o el ajuste
+// de desplazamiento lo devolvía a la foto anterior), el carrusel se quedaba
+// oscilando entre las fotos 9 y 10 sin volver jamás a la 1. Ahora hay un
+// espaciador al final de la pista con el ancho exacto de ese relleno, así que
+// el centro del clon ES alcanzable y cae en una posición de ajuste (snap)
+// válida: el bucle ya no depende de ningún redondeo.
+// (2) El pie se ponía desde el índice destino ANTES de que el desplazamiento
+// llegara ahí, así que durante la animación el pie no era el de la foto
+// centrada. Ahora el pie y el punto se derivan SIEMPRE de la diapositiva
+// realmente centrada en la ventana, medida desde su posición real
+// (offsetLeft): el pie sigue a la foto, nunca a un índice.
 const ventana = document.getElementById('ventana');
 const pista = document.getElementById('pista');
 const pie = document.getElementById('pie-foto');
@@ -357,42 +376,59 @@ clonPrimero.classList.add('clon'); clonUltimo.classList.add('clon');
 clonPrimero.setAttribute('aria-hidden', 'true'); clonUltimo.setAttribute('aria-hidden', 'true');
 pista.insertBefore(clonUltimo, pista.firstChild);
 pista.appendChild(clonPrimero);
-let real = 0; // índice real 0..9
+// Espaciador final: su ancho es el relleno derecho de la pista (8%). Sin él,
+// el centro del clon de la primera foto quedaba fuera del rango alcanzable
+// (ver el comentario de arriba) y el bucle podía atorarse en la última foto.
+const espaciador = document.createElement('div');
+espaciador.className = 'espaciador';
+espaciador.setAttribute('aria-hidden', 'true');
+pista.appendChild(espaciador);
+// Hijas de la pista en orden: 0 = clon de la última, 1..10 = fotos reales,
+// 11 = clon de la primera, 12 = espaciador (no es una foto).
+function hijas() { return Array.from(pista.children); }
+let real = 0; // índice lógico 0..9 de la foto centrada (derivado, nunca supuesto)
 let pos = 1; // posición en la pista: 0 y 11 son clones, 1..10 son las fotos reales
 let temporizadorCarrusel = null;
 let luzAbierta = false;
 
-function anchoDiapo() { return reales[0].offsetWidth || ventana.clientWidth * 0.84; }
-// Posición de desplazamiento que centra la diapositiva de la posición p.
-// CAUSA REAL DEL FALLO ANTERIOR (verificado en Chromium real): el CSS pone
-// cada diapositiva a 84% de la CAJA DE CONTENIDO de la pista (711 px con la
-// ventana a 1008 px), pero el JS suponía 84% del ANCHO DE LA VENTANA (847 px).
-// La pista mide lo mismo que la ventana, así que los porcentajes se resolvían
-// contra bases distintas: el código pedía desplazar hasta 8467 px para la
-// última foto y 9314 px para el clon, pero el máximo desplazamiento real era
-// 7608 px (scrollWidth 8616 - 1008). El navegador recortaba el desplazamiento
-// a 7608, el scroll nunca llegaba a la última foto ni al clon, el avance
-// automático se quedaba pidiendo lo mismo para siempre (el carrusel se
-// "paralizaba" en la foto de Jahaziel) y el botón "siguiente" tampoco movía
-// nada. Además el snap arrastraba el scroll a centros que el código no
-// esperaba, así que el pie calculado desde scrollLeft no coincidía con la
-// foto y se saltaba fotos. Por eso el ancho de cada diapositiva se fija AHORA
-// EN PÍXELES (0.84 × ancho de la ventana), medido en vivo, para que el
-// diseño real coincida exactamente con lo que el código calcula: con 847 px
-// por foto el máximo desplazamiento es 9317 px y el clon queda alcanzable.
 function medirCarrusel() {
   const w = ventana.clientWidth * 0.84;
   pista.querySelectorAll('.diapositiva').forEach(function (d) {
     d.style.flexBasis = w + 'px';
   });
+  espaciador.style.width = (ventana.clientWidth * 0.08) + 'px';
 }
-// Posición de desplazamiento que centra la diapositiva de la posición p,
-// calculada desde la geometría MEDIDA (relleno real de la pista + ancho real
-// de la diapositiva), no desde un porcentaje supuesto.
-function desplazamiento(p) {
-  const pad = parseFloat(getComputedStyle(pista).paddingLeft) || 0;
-  const w = anchoDiapo();
-  return pad + p * w + w / 2 - ventana.clientWidth / 2;
+// Desplazamiento que centra a la hija k, medido desde su posición real
+// (offsetLeft) y limitado al rango alcanzable [0, máximo].
+function centroDe(k) {
+  const h = hijas()[k];
+  const c = h.offsetLeft + h.offsetWidth / 2 - ventana.clientWidth / 2;
+  return Math.max(0, Math.min(c, ventana.scrollWidth - ventana.clientWidth));
+}
+// Hija realmente centrada ahora: la más cercana al centro de la ventana,
+// medida desde su posición real. El espaciador no es una foto.
+function hijaCentrada() {
+  const medio = ventana.scrollLeft + ventana.clientWidth / 2;
+  let mejor = 0;
+  let mejorDist = Infinity;
+  hijas().forEach(function (h, k) {
+    if (h === espaciador) return;
+    const d = Math.abs((h.offsetLeft + h.offsetWidth / 2) - medio);
+    if (d < mejorDist) { mejorDist = d; mejor = k; }
+  });
+  return mejor;
+}
+// Índice lógico (0..9) de la hija k (los clones valen lo mismo que su original).
+function logicoDe(k) { return (((k - 1) % TOTAL) + TOTAL) % TOTAL; }
+// Sincroniza pie y punto con la foto realmente centrada. Se ejecuta como
+// mucho una vez por fotograma durante cualquier desplazamiento y después de
+// cada salto instantáneo: el pie es siempre el de la foto que se está viendo.
+function sincronizar() {
+  rafPendiente = false;
+  const k = hijaCentrada();
+  pos = k;
+  const r = logicoDe(k);
+  if (r !== real) { real = r; actualizarPuntosYPie(); }
 }
 function actualizarPuntosYPie() {
   puntos.forEach(function (p, j) { p.classList.toggle('activo', j === real); });
@@ -405,33 +441,7 @@ reales.forEach(function (_, i) {
   puntosBox.appendChild(b);
 });
 const puntos = Array.from(puntosBox.children);
-// El pie de foto y el punto se derivan SIEMPRE de la posición real de
-// desplazamiento (scrollLeft), nunca de un IntersectionObserver.
-// CAUSA DEL DEFECTO ANTERIOR: el observador entregaba sus avisos de forma
-// asíncrona y por lotes; durante el desplazamiento suave avisaba primero de
-// la foto que SALÍA (su proporción cayendo por 0.75) y volvía a poner el pie
-// de esa foto, un paso atrás, y el aviso de la foto que entraba llegaba
-// tarde (con scroll-snap el desplazamiento es lento y el pie quedaba atrás
-// gran parte de cada ciclo de 3 s). Además la comparación era `> 0.5` en
-// sentido estricto, así que el cruce exacto por 0.5 no actualizaba nada.
-// Por eso el observador se eliminó por completo: ninguna actualización
-// asíncrona puede volver a poner un pie desfasado. La fuente de verdad es
-// scrollLeft, que nunca va por detrás de la foto que se está viendo.
 let rafPendiente = false;
-// Diapositiva más cercana al centro según la posición actual de desplazamiento.
-function indiceDesdeScroll() {
-  const p = Math.max(0, Math.min(TOTAL + 1, Math.round(ventana.scrollLeft / anchoDiapo())));
-  return { p: p, r: (((p - 1) % TOTAL) + TOTAL) % TOTAL };
-}
-// Sincroniza pie y punto con la foto que realmente está centrada en la
-// ventana. Se ejecuta como mucho una vez por fotograma durante cualquier
-// desplazamiento (manual o automático): el pie sigue a la foto sin retraso.
-function sincronizarDesdeScroll() {
-  rafPendiente = false;
-  const s = indiceDesdeScroll();
-  pos = s.p;
-  if (s.r !== real) { real = s.r; actualizarPuntosYPie(); }
-}
 // Candado: mientras un desplazamiento suave está en curso no se ordena otro.
 // Sin él, el avance automático (o un clic rápido) interrumpía el desplazamiento
 // anterior a mitad de camino y el carrusel se saltaba una foto (p. ej. de la 3
@@ -440,6 +450,7 @@ function sincronizarDesdeScroll() {
 let desplazando = false;
 let pendiente = null; // índice destino de un avance manual en espera
 let candadoSeguridad = null;
+let ultimoScroll = 0;
 function mostrar(i, suave, manual) {
   const destino = ((i % TOTAL) + TOTAL) % TOTAL;
   if (desplazando && suave) {
@@ -454,9 +465,8 @@ function mostrar(i, suave, manual) {
   let destinoPos = destino + 1;
   if (destino === 0 && real === TOTAL - 1) destinoPos = TOTAL + 1; // clon de la primera
   else if (destino === TOTAL - 1 && real === 0) destinoPos = 0; // clon de la última
-  real = destino;
   pos = destinoPos;
-  const destinoScroll = desplazamiento(pos);
+  const destinoScroll = centroDe(pos);
   if (suave && Math.abs(ventana.scrollLeft - destinoScroll) >= 1) {
     desplazando = true;
     // Vigilancia: si el fin del desplazamiento no llegara nunca (pestaña
@@ -475,29 +485,22 @@ function mostrar(i, suave, manual) {
       }
     }, 5000);
   }
-  // El pie del destino se pone en el mismo momento en que se ordena el
-  // desplazamiento (desde su data-pie, no desde ningún observador). El
-  // manejador de desplazamiento lo reconcilia en el siguiente fotograma con
-  // la foto que realmente está centrada, así que el pie nunca queda atrás ni
-  // adelante más de un fotograma: sigue a la foto, no a un aviso tardío.
+  // El pie NO se pone aquí: lo pone el manejador de desplazamiento desde la
+  // foto realmente centrada, así que el pie nunca va por delante de la foto
+  // ni se queda atrás: sigue a la foto, fotograma a fotograma.
   ventana.scrollTo({ left: destinoScroll, behavior: suave ? 'smooth' : 'auto' });
-  actualizarPuntosYPie();
+  sincronizar();
 }
 // Tras un desplazamiento, si caímos en un clon, saltamos sin animación a la
 // foto real idéntica: el usuario no nota el salto y el ciclo sigue infinito.
 function normalizar() {
-  const p = Math.round(ventana.scrollLeft / anchoDiapo());
-  if (p === 0) {
-    pos = TOTAL;
-    ventana.scrollTo({ left: desplazamiento(pos), behavior: 'auto' });
-  } else if (p === TOTAL + 1) {
-    pos = 1;
-    ventana.scrollTo({ left: desplazamiento(pos), behavior: 'auto' });
-  } else {
-    pos = p;
+  const k = hijaCentrada();
+  if (k === 0) {
+    ventana.scrollTo({ left: centroDe(TOTAL), behavior: 'auto' });
+  } else if (k === TOTAL + 1) {
+    ventana.scrollTo({ left: centroDe(1), behavior: 'auto' });
   }
-  const r = (((pos - 1) % TOTAL) + TOTAL) % TOTAL;
-  if (r !== real) { real = r; actualizarPuntosYPie(); }
+  sincronizar();
   // El desplazamiento terminó: se libera el candado. Si un avance manual
   // quedó en espera, se ejecuta ahora (uno solo, el último pedido).
   desplazando = false;
@@ -515,15 +518,8 @@ ventana.addEventListener('scrollend', normalizar);
 // Un solo manejador de desplazamiento: sincroniza pie y punto con la foto
 // centrada (como mucho una vez por fotograma). Como respaldo por si el
 // navegador no dispara scrollend, se normaliza cuando el desplazamiento lleva
-// QUIETO: dos lecturas iguales de scrollLeft separadas 120 ms. Antes era un
-// temporizador fijo de 180 ms que se disparaba A MITAD del desplazamiento
-// suave (los eventos de scroll llegan en ráfagas y hay pausas de más de
-// 180 ms mientras el snap desacelera): normalizar a mitad de camino ponía el
-// pie de la foto intermedia, liberaba el candado antes de tiempo y programaba
-// el siguiente avance encima del desplazamiento en curso, lo que saltaba
-// fotos y dejaba el pie desfasado.
+// QUIETO: dos lecturas iguales de scrollLeft separadas 120 ms.
 let temporizadorScroll = null;
-let ultimoScroll = 0;
 function verificarAsentado() {
   const sl1 = ventana.scrollLeft;
   setTimeout(function () {
@@ -538,7 +534,7 @@ ventana.addEventListener('scroll', function () {
   ultimoScroll = Date.now();
   if (!rafPendiente) {
     rafPendiente = true;
-    requestAnimationFrame(sincronizarDesdeScroll);
+    requestAnimationFrame(sincronizar);
   }
   clearTimeout(temporizadorScroll);
   temporizadorScroll = setTimeout(verificarAsentado, 200);
@@ -583,38 +579,17 @@ window.addEventListener('resize', function () {
   clearTimeout(temporizadorTam);
   temporizadorTam = setTimeout(function () {
     medirCarrusel();
-    ventana.scrollTo({ left: desplazamiento(pos), behavior: 'auto' });
+    ventana.scrollTo({ left: centroDe(real + 1), behavior: 'auto' });
+    sincronizar();
   }, 150);
 });
-// Deslizar con el dedo (táctil) y arrastrar con el mouse.
-// Un toque/clic corto sobre la foto la abre en grande, tanto con dedo como
-// con ratón. CORRECCIÓN del defecto anterior: ya no se usa setPointerCapture
-// (hacía que en el pointerup el objetivo fuera la ventana y la foto nunca se
-// abriera con ratón) ni el objetivo del pointerup; la foto tocada se guarda en
-// el pointerdown y es esa la que se abre.
-let gesto = null;
-ventana.addEventListener('pointerdown', function (e) {
-  gesto = { x: e.clientX, y: e.clientY, t: Date.now(), movido: false,
-    scroll: ventana.scrollLeft, tipo: e.pointerType,
-    diapo: e.target.closest ? e.target.closest('.diapositiva') : null };
+// Al terminar de cargar (imágenes incluidas), volver a medir y recentrar: la
+// geometría medida no debe depender del momento en que se cargó cada foto.
+window.addEventListener('load', function () {
+  medirCarrusel();
+  ventana.scrollTo({ left: centroDe(real + 1), behavior: 'auto' });
+  sincronizar();
 });
-window.addEventListener('pointermove', function (e) {
-  if (!gesto) return;
-  if (Math.abs(e.clientX - gesto.x) > 8 || Math.abs(e.clientY - gesto.y) > 8) gesto.movido = true;
-  if (gesto.tipo === 'mouse' && gesto.movido) {
-    ventana.scrollLeft = gesto.scroll - (e.clientX - gesto.x);
-  }
-});
-window.addEventListener('pointerup', function () {
-  if (!gesto) return;
-  const g = gesto;
-  gesto = null;
-  const fueToque = !g.movido && (Date.now() - g.t) < 600;
-  if (fueToque && g.diapo && !luzAbierta) {
-    abrirVisor(parseInt(g.diapo.getAttribute('data-i'), 10));
-  }
-});
-window.addEventListener('pointercancel', function () { gesto = null; });
 
 // ---------- Visor de foto (lightbox, estilo Facebook, con zoom) ----------
 // La foto se abre ENCIMA de la página (la página sigue detrás) y se queda
