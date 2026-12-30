@@ -6,105 +6,179 @@
 <title>Clases de precursor — 22 de enero de 2027</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #efefef; color: #111;
-    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.55; }
+  html, body { overflow-x: hidden; }
+  body { margin: 0; color: #12233d;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.55;
+    background: linear-gradient(180deg, #cfe4fb 0, #e4f0fd 260px, #f2f7fe 100%); }
   a { color: #0b5cab; }
   .columna { max-width: 780px; margin: 0 auto; background: #fff;
-    padding: 28px 28px 40px; box-shadow: 0 0 12px rgba(0,0,0,.12); }
-  .banda { height: 9px; background: #c9a227; margin: -28px -28px 20px; }
-  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0 0 6px; }
-  .subtitulo { font-size: 19px; font-weight: 700; margin: 0 0 4px; }
+    padding: 28px 28px 40px; box-shadow: 0 0 24px rgba(11, 47, 107, .18); }
+  .banda { height: 12px; margin: -28px -28px 22px;
+    background: linear-gradient(90deg, #0b2f6b, #0b5cab 40%, #2f8fe0 70%, #7cc0f5); }
+  .banda2 { height: 3px; margin: -22px -28px 22px; background: #bcd8f7; }
+  h1 { font-size: 34px; font-weight: 800; line-height: 1.15; margin: 0 0 6px; color: #0b2f6b; }
+  h1::after { content: ""; display: block; width: 96px; height: 5px; margin-top: 12px;
+    background: linear-gradient(90deg, #0b5cab, #7cc0f5); border-radius: 3px; }
+  .subtitulo { font-size: 19px; font-weight: 700; margin: 0 0 4px; color: #0b2f6b; }
   .tema { font-size: 17px; margin: 10px 0 2px; }
-  .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; }
-  h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px;
-    border-bottom: 2px solid #c9a227; padding-bottom: 6px; }
-  .descarga { border: 1px solid #d8d8d8; background: #faf8f1; padding: 16px 18px; margin: 20px 0; }
-  .descarga h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; }
-  .descarga p { margin: 0 0 12px; font-size: 15px; color: #444; }
-  .btn { display: inline-block; background: #c9a227; color: #111 !important; font-weight: 700;
-    text-decoration: none; padding: 12px 22px; border-radius: 4px; font-size: 17px; }
-  .btn:hover { background: #b8931f; }
-  .btn-video { background: #0b5cab; color: #fff !important; padding: 10px 18px; font-size: 16px; }
-  .btn-video:hover { background: #094c8f; }
+  .fecha { font-size: 18px; font-weight: 700; margin: 10px 0 0; color: #0b5cab; }
+  h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px; color: #0b2f6b;
+    border-bottom: 2px solid #7cc0f5; padding-bottom: 6px; }
+  h2::before { content: ""; display: inline-block; width: 11px; height: 11px;
+    background: #0b5cab; border-radius: 2px; margin-right: 9px; }
+  .descarga { border: 1px solid #bcd8f7; background: #eaf3fe; border-radius: 10px;
+    padding: 16px 18px; margin: 20px 0; }
+  .descarga h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: .04em;
+    text-transform: uppercase; color: #0b2f6b; }
+  .descarga p { margin: 0 0 12px; font-size: 15px; color: #3c4c63; }
+  .btn { display: inline-block; background: linear-gradient(135deg, #0b5cab, #1d6fd1);
+    color: #fff !important; font-weight: 700; text-decoration: none; padding: 12px 24px;
+    border-radius: 999px; font-size: 17px; box-shadow: 0 3px 10px rgba(11, 92, 171, .35); }
+  .btn:hover { background: linear-gradient(135deg, #094c8f, #0b5cab); }
+  .btn-video { background: linear-gradient(135deg, #0b5cab, #1d6fd1); color: #fff !important;
+    padding: 10px 18px; font-size: 16px; box-shadow: 0 2px 8px rgba(11, 92, 171, .3); }
+  .btn-video:hover { background: linear-gradient(135deg, #094c8f, #0b5cab); }
   /* Temporizador */
-  .temporizador { text-align: center; background: #faf8f1; border: 1px solid #e3d9b0;
-    padding: 18px 12px; margin: 20px 0; }
+  .temporizador { text-align: center; background: #fff; border: 1px solid #bcd8f7;
+    border-radius: 12px; padding: 20px 12px; margin: 20px 0;
+    box-shadow: 0 4px 14px rgba(11, 47, 107, .12); }
   .temporizador .etiqueta { font-size: 15px; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .05em; margin-bottom: 10px; }
+    letter-spacing: .05em; margin-bottom: 12px; color: #0b2f6b; }
   .reloj { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-  .celda { min-width: 76px; background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px 6px; }
-  .celda .num { font-size: 34px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-  .celda .lbl { font-size: 13px; color: #555; margin-top: 4px; }
-  .nota-hora { font-size: 14px; color: #555; margin: 10px 0 0; }
+  .celda { min-width: 76px; background: #eaf3fe; border: 1px solid #bcd8f7;
+    border-radius: 8px; padding: 10px 6px; }
+  .celda .num { font-size: 34px; font-weight: 800; line-height: 1; color: #0b5cab;
+    font-variant-numeric: tabular-nums; }
+  .celda .lbl { font-size: 13px; color: #3c4c63; margin-top: 4px; }
+  .nota-hora { font-size: 15px; color: #0b2f6b; font-weight: 700; margin: 12px 0 0; }
+  /* Participantes */
+  .participantes { background: linear-gradient(180deg, #eaf3fe, #fff);
+    border: 1px solid #bcd8f7; border-radius: 12px; padding: 18px 20px; margin: 22px 0; }
+  .participantes h2 { margin: 0 0 12px; border-bottom: none; padding-bottom: 0; }
+  .participantes .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+  .participantes .fila { display: flex; gap: 8px; align-items: baseline; }
+  .participantes .rol { font-weight: 700; color: #0b5cab; white-space: nowrap; }
+  .participantes .nombre { font-weight: 700; color: #12233d; }
   /* Carrusel */
   .carrusel { position: relative; margin: 8px 0 4px; }
-  .marco-carrusel { position: relative; background: #111; border-radius: 4px; overflow: hidden; }
+  .marco-carrusel { position: relative; background: #0b2f6b; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(11, 47, 107, .3); }
   .ventana { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
     scrollbar-width: none; -ms-overflow-style: none; touch-action: pan-x;
-    overscroll-behavior-x: contain; background: #111; }
+    overscroll-behavior-x: contain; background: #0b2f6b; }
   .ventana::-webkit-scrollbar { display: none; }
   .pista { display: flex; padding: 0 8%; }
-  .diapositiva { flex: 0 0 84%; scroll-snap-align: center; aspect-ratio: 4 / 3; background: #111; }
+  .diapositiva { flex: 0 0 84%; scroll-snap-align: center; aspect-ratio: 4 / 3; background: #0b2f6b; }
   .diapositiva img { width: 100%; height: 100%; object-fit: contain; display: block;
     -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
   .flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
-    background: rgba(0,0,0,.55); color: #fff; border: none; font-size: 26px; line-height: 1;
-    width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
-  .flecha:hover { background: rgba(0,0,0,.8); }
+    background: rgba(11, 47, 107, .6); color: #fff; border: 1px solid rgba(255,255,255,.5);
+    font-size: 26px; line-height: 1; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+  .flecha:hover { background: rgba(11, 92, 171, .85); }
   .flecha.izq { left: 10px; } .flecha.der { right: 10px; }
   .btn-musica { position: absolute; top: 10px; right: 10px; z-index: 3;
     display: flex; align-items: center; gap: 6px;
-    background: rgba(201,162,39,.95); color: #111; border: none; font-weight: 700;
+    background: rgba(11, 92, 171, .95); color: #fff; border: none; font-weight: 700;
     font-size: 14px; padding: 8px 12px; border-radius: 20px; cursor: pointer;
     box-shadow: 0 2px 6px rgba(0,0,0,.4); }
   .btn-musica svg { width: 18px; height: 18px; display: block; }
-  .btn-musica.silenciada { background: rgba(0,0,0,.6); color: #fff; }
-  .btn-musica.sin-audio { background: rgba(255,255,255,.92); }
-  .pie-foto { background: #111; color: #eee; font-size: 15px; text-align: center; padding: 10px 12px; min-height: 44px; }
+  .btn-musica.silenciada { background: rgba(0,0,0,.65); color: #fff; }
+  .pie-foto { background: #0b2f6b; color: #fff; font-size: 15px; text-align: center;
+    padding: 10px 12px; min-height: 44px; }
   .puntos { text-align: center; padding: 10px 0 2px; background: #fff; }
-  .puntos button { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #999;
-    background: #ddd; margin: 0 4px; padding: 0; cursor: pointer; }
-  .puntos button.activo { background: #c9a227; border-color: #c9a227; }
-  .nota-musica { font-size: 13.5px; color: #555; text-align: center; margin: 6px 0 0; }
-  /* Visor de foto (lightbox) */
-  .visor { position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 50;
+  .puntos button { width: 12px; height: 12px; border-radius: 50%; border: 1px solid #7aa7d9;
+    background: #dbeafe; margin: 0 4px; padding: 0; cursor: pointer; }
+  .puntos button.activo { background: #0b5cab; border-color: #0b5cab; }
+  .nota-musica { font-size: 13.5px; color: #3c4c63; text-align: center; margin: 6px 0 0; }
+  /* Visor de foto (lightbox, estilo Facebook, con zoom) */
+  .visor { position: fixed; inset: 0; background: rgba(4, 18, 38, .94); z-index: 50;
     display: flex; align-items: center; justify-content: center; padding: 18px; }
   .visor[hidden] { display: none; }
-  .visor-marco { position: relative; max-width: 94vw; }
-  .visor-marco img { display: block; margin: 0 auto; max-width: 94vw; max-height: 80vh;
-    width: auto; height: auto; background: #000; }
-  .visor-cerrar { position: absolute; top: -14px; right: -14px; width: 42px; height: 42px;
-    border-radius: 50%; border: none; background: #fff; color: #111; font-size: 28px;
-    line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.6); }
-  .visor-pie { color: #eee; font-size: 15px; text-align: center; padding: 12px 4px 0; }
+  .visor-marco { position: relative; max-width: 94vw; width: 100%; display: flex;
+    flex-direction: column; align-items: center; }
+  .visor-foto { width: 100%; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; touch-action: none; }
+  .visor-foto img { display: block; margin: 0 auto; max-width: 94vw; max-height: 78vh;
+    width: auto; height: auto; background: #000; cursor: grab; will-change: transform; }
+  .visor-foto img.arrastrando { cursor: grabbing; }
+  .visor-cerrar { position: absolute; top: -12px; right: -6px; width: 36px; height: 36px;
+    border-radius: 50%; border: none; background: #fff; color: #0b2f6b; font-size: 24px;
+    line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.6); z-index: 2; }
+  .visor-zoom { position: absolute; top: -12px; left: -6px; display: flex; gap: 8px; z-index: 2; }
+  .visor-btnzoom { width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: #fff; color: #0b2f6b; font-size: 22px; font-weight: 800; line-height: 1;
+    cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .visor-pie { color: #eaf3fe; font-size: 15px; text-align: center; padding: 12px 4px 0; }
   /* Temario */
   .programa .punto { margin-bottom: 18px; }
   .programa .punto p { margin: 5px 0; }
-  .tarjeta-video { background: #f4f1e6; border-left: 4px solid #c9a227; padding: 12px 14px; margin: 8px 0 4px; }
-  .tarjeta-video strong { font-size: 17px; }
-  .tarjeta-video .duracion { display: inline-block; background: #111; color: #fff; font-size: 13px;
+  .tarjeta-video { display: flex; gap: 14px; align-items: flex-start;
+    background: #eaf3fe; border-left: 4px solid #0b5cab; border-radius: 8px;
+    padding: 14px; margin: 8px 0 4px; }
+  .mini-video { position: relative; flex: 0 0 180px; display: block; border-radius: 6px;
+    overflow: hidden; box-shadow: 0 2px 8px rgba(11, 47, 107, .25); }
+  .mini-video img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  .mini-video .play { position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; }
+  .mini-video .play span { width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(11, 92, 171, .92); color: #fff; display: flex; align-items: center;
+    justify-content: center; font-size: 17px; padding-left: 3px; }
+  .video-info { flex: 1; min-width: 0; }
+  .video-info strong { font-size: 17px; color: #0b2f6b; }
+  .tarjeta-video .duracion { display: inline-block; background: #0b2f6b; color: #fff; font-size: 13px;
     font-weight: 700; border-radius: 3px; padding: 1px 7px; margin-left: 6px; }
-  .tarjeta-video p { margin: 6px 0 10px; font-size: 15px; color: #333; }
-  .tarjeta-video .ayuda { font-size: 13.5px; color: #555; margin: 8px 0 0; }
+  .tarjeta-video p { margin: 6px 0 10px; font-size: 15px; color: #3c4c63; }
   .preg { font-style: italic; }
-  .nota-final { background: #f4f4f4; padding: 10px 14px; margin-top: 16px; font-size: 15.5px; }
-  .pie { margin-top: 34px; font-size: 14px; color: #666; border-top: 1px solid #ddd; padding-top: 12px; }
+  .preg strong { color: #0b5cab; font-style: normal; }
+  .nota-final { background: #eaf3fe; border-left: 4px solid #0b5cab; border-radius: 6px;
+    padding: 10px 14px; margin-top: 16px; font-size: 15.5px; }
+  .pie { margin-top: 34px; font-size: 14px; color: #3c4c63; border-top: 1px solid #bcd8f7;
+    padding-top: 12px; }
+  /* Escritorio y pantallas grandes */
+  @media (min-width: 1024px) {
+    body { font-size: 18px; }
+    .columna { max-width: 1120px; padding: 36px 56px 48px; }
+    .banda { margin: -36px -56px 24px; }
+    .banda2 { margin: -24px -56px 24px; }
+    h1 { font-size: 46px; }
+    .subtitulo { font-size: 21px; }
+    h2 { font-size: 25px; margin-top: 38px; }
+    .celda { min-width: 96px; padding: 14px 8px; }
+    .celda .num { font-size: 42px; }
+    .diapositiva { aspect-ratio: 16 / 10; }
+    .tarjeta-video { padding: 18px; gap: 18px; }
+    .mini-video { flex-basis: 240px; }
+    .participantes .lista { gap: 12px 40px; }
+  }
+  /* Televisión / pantallas muy anchas */
+  @media (min-width: 1500px) {
+    body { font-size: 19px; }
+    .columna { max-width: 1240px; }
+    h1 { font-size: 50px; }
+  }
   @media (max-width: 600px) {
     body { font-size: 16px; }
     .columna { padding: 20px 16px 32px; }
     .banda { margin: -20px -16px 16px; }
+    .banda2 { margin: -16px -16px 16px; }
     h1 { font-size: 27px; }
     .subtitulo { font-size: 17px; }
     .celda { min-width: 64px; }
     .celda .num { font-size: 28px; }
     .diapositiva { aspect-ratio: 3 / 3.4; }
     .flecha { width: 38px; height: 38px; font-size: 22px; }
+    .tarjeta-video { flex-direction: column; }
+    .mini-video { flex-basis: auto; width: 100%; max-width: 320px; }
+    .participantes .lista { grid-template-columns: 1fr; }
+    .visor-cerrar { top: -10px; right: 0; }
+    .visor-zoom { top: -10px; left: 0; }
   }
 </style>
 </head>
 <body>
 <main class="columna">
   <div class="banda"></div>
+  <div class="banda2"></div>
   <h1>Clases de precursor</h1>
   <p class="subtitulo">Reuni&oacute;n de los ancianos con los precursores y misioneros 2026-2027</p>
   <p class="tema"><strong>Tema:</strong> Ser precursores nos da estabilidad en tiempos inciertos (Col 1:23)</p>
@@ -124,7 +198,17 @@
       <div class="celda"><div class="num" id="cd-min">--</div><div class="lbl">minutos</div></div>
       <div class="celda"><div class="num" id="cd-seg">--</div><div class="lbl">segundos</div></div>
     </div>
-    <p class="nota-hora">Fecha provisional: viernes 22 de enero de 2027 &middot; La hora exacta de inicio y el lugar se confirmar&aacute;n.</p>
+    <p class="nota-hora">4:00 p.m. &middot; Sal&oacute;n del Reino</p>
+  </section>
+
+  <section class="participantes" aria-label="Participantes">
+    <h2>Participantes</h2>
+    <div class="lista">
+      <div class="fila"><span class="rol">Presidente:</span><span class="nombre">Jahaziel Miguel Cruz Luna</span></div>
+      <div class="fila"><span class="rol">Orador 1:</span><span class="nombre">Alejandro Montalvo</span></div>
+      <div class="fila"><span class="rol">Orador 2:</span><span class="nombre">Eduardo Rodr&iacute;guez</span></div>
+      <div class="fila"><span class="rol">Oraci&oacute;n final:</span><span class="nombre">Daniel Torres</span></div>
+    </div>
   </section>
 
   <h2>Nuestros precursores</h2>
@@ -135,12 +219,12 @@
           <div class="diapositiva" data-i="0"><img src="fotos/foto-05-grupo-marco-precursores.jpg" alt="Grupo de precursores con marco decorativo" data-pie="Queridos precursores: Jehov&aacute; bendiga su fiel servicio" draggable="false"></div>
           <div class="diapositiva" data-i="1"><img src="fotos/foto-06-grupo-reunion-especial-2027.jpg" alt="Grupo de precursores en la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Congregaci&oacute;n Iturbide-Mapachapa" draggable="false"></div>
           <div class="diapositiva" data-i="2"><img src="fotos/foto-07-salon-lleno-reunion-especial.jpg" alt="Sal&oacute;n lleno durante la reuni&oacute;n especial 2027" data-pie="Reuni&oacute;n especial con precursores regulares 2027 &middot; Cto. Ver-26" draggable="false"></div>
-          <div class="diapositiva" data-i="3"><img src="fotos/foto-08-yarely-ramirez.jpg" alt="Yarely Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Yarely Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="3"><img src="fotos/foto-08-yarely-ramirez.jpg" alt="Wendy Ram&iacute;rez con el libro Cumple completamente tu ministerio" data-pie="Wendy Ram&iacute;rez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="4"><img src="fotos/foto-09-marcos-damian.jpg" alt="Marcos Dami&aacute;n con una hermana, libro Cumple completamente tu ministerio" data-pie="Marcos Dami&aacute;n &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="5"><img src="fotos/foto-10-juana-galvez.jpg" alt="Juana G&aacute;lvez con el libro Cumple completamente tu ministerio" data-pie="Juana G&aacute;lvez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="6"><img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail con el libro Cumple completamente tu ministerio" data-pie="Abigail &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="7"><img src="fotos/foto-2-montalvo-lopez.jpg" alt="Montalvo L&oacute;pez con el libro Cumple completamente tu ministerio" data-pie="Montalvo L&oacute;pez &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
-          <div class="diapositiva" data-i="8"><img src="fotos/foto-3-miguel-cruz.jpg" alt="Miguel Cruz con el libro Cumple completamente tu ministerio" data-pie="Miguel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="6"><img src="fotos/foto-1-abigail-osor.jpg" alt="Abigail Osorio con el libro Cumple completamente tu ministerio" data-pie="Abigail Osorio &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="7"><img src="fotos/foto-2-montalvo-lopez.jpg" alt="Alejandro Montalvo con el libro Cumple completamente tu ministerio" data-pie="Alejandro Montalvo &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
+          <div class="diapositiva" data-i="8"><img src="fotos/foto-3-miguel-cruz.jpg" alt="Jahaziel Cruz con el libro Cumple completamente tu ministerio" data-pie="Jahaziel Cruz &middot; Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
           <div class="diapositiva" data-i="9"><img src="fotos/foto-4-mujer-blusa-roja.jpg" alt="Hermana con blusa roja y el libro Cumple completamente tu ministerio" data-pie="Escuela del Servicio de Precursor, diciembre 2026" draggable="false"></div>
         </div>
       </div>
@@ -154,21 +238,27 @@
   <p class="nota-musica" id="nota-musica">&#9834; M&uacute;sica de fondo: canci&oacute;n 81 &laquo;La vida del precursor&raquo; (instrumental, la que se usa en las reuniones) &middot; <a href="https://www.jw.org/es" target="_blank" rel="noopener">Esc&uacute;chala en jw.org</a></p>
 
   <div class="visor" id="visor" hidden>
-    <figure class="visor-marco">
+    <div class="visor-marco">
+      <div class="visor-zoom">
+        <button class="visor-btnzoom" id="zoom-mas" aria-label="Acercar la foto">+</button>
+        <button class="visor-btnzoom" id="zoom-menos" aria-label="Alejar la foto">&minus;</button>
+      </div>
       <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar foto">&times;</button>
-      <img id="visor-img" src="" alt="">
-      <figcaption class="visor-pie" id="visor-pie"></figcaption>
-    </figure>
+      <div class="visor-foto" id="visor-foto"><img id="visor-img" src="" alt=""></div>
+      <div class="visor-pie" id="visor-pie"></div>
+    </div>
   </div>
 
   <h2>Programa</h2>
   <div class="programa">
     <div class="punto">
       <div class="tarjeta-video">
-        <strong>Video: Encontraron &ldquo;una perla muy valiosa&rdquo;</strong><span class="duracion">3:34</span>
-        <p>Dos personas cuentan c&oacute;mo encontraron algo tan valioso que lo dejaron todo por ello.</p>
-        <a class="btn btn-video" href="https://www.jw.org/es/biblioteca/videos/" target="_blank" rel="noopener">Ver video en jw.org</a>
-        <p class="ayuda">Se abre la biblioteca de videos de jw.org; busca el t&iacute;tulo &ldquo;Encontraron una perla muy valiosa&rdquo;.</p>
+        <a class="mini-video" href="https://www.jw.org/es/testigos-de-jehov%C3%A1/experiencias/biblia-cambia-vidas/Encontraron-una-perla-muy-valiosa/" target="_blank" rel="noopener" aria-label="Ver el video Encontraron una perla muy valiosa en jw.org"><img src="https://cms-imgp.jw-cdn.org/img/p/501000009/univ/art/501000009_univ_wss_lg.jpg" alt="Miniatura del video Encontraron una perla muy valiosa"><span class="play"><span>&#9654;</span></span></a>
+        <div class="video-info">
+          <strong>Video: Encontraron &ldquo;una perla muy valiosa&rdquo;</strong><span class="duracion">3:34</span>
+          <p>Dos personas cuentan c&oacute;mo encontraron algo tan valioso que lo dejaron todo por ello.</p>
+          <a class="btn btn-video" href="https://www.jw.org/es/testigos-de-jehov%C3%A1/experiencias/biblia-cambia-vidas/Encontraron-una-perla-muy-valiosa/" target="_blank" rel="noopener">Ver video en jw.org</a>
+        </div>
       </div>
       <p class="preg"><strong>1.</strong> &iquest;De qu&eacute; maneras te beneficia como precursor meditar en las valiosas verdades de la Biblia?</p>
       <p class="preg"><strong>2.</strong> &iquest;Por qu&eacute; es bueno pensar tambi&eacute;n en c&oacute;mo han beneficiado a nuestros hermanos?</p>
@@ -182,10 +272,12 @@
     </div>
     <div class="punto">
       <div class="tarjeta-video">
-        <strong>Video: Las buenas noticias vencen a las malas noticias. Los sucesos actuales</strong><span class="duracion">1:51</span>
-        <p>C&oacute;mo las buenas noticias del Reino nos ayudan cuando las noticias de este mundo nos agobian.</p>
-        <a class="btn btn-video" href="https://www.jw.org/es/biblioteca/videos/" target="_blank" rel="noopener">Ver video en jw.org</a>
-        <p class="ayuda">Se abre la biblioteca de videos de jw.org; busca el t&iacute;tulo &ldquo;Las buenas noticias vencen a las malas noticias. Los sucesos actuales&rdquo;.</p>
+        <a class="mini-video" href="https://www.jw.org/es/biblioteca/videos/?appLanguage=S&amp;item=pub-jwbcov24_17_VIDEO" target="_blank" rel="noopener" aria-label="Ver el video Las buenas noticias vencen a las malas noticias en jw.org"><img src="https://cms-imgp.jw-cdn.org/img/p/jwbcov24/univ/art/jwbcov24_univ_wss_17_lg.jpg" alt="Miniatura del video Las buenas noticias vencen a las malas noticias"><span class="play"><span>&#9654;</span></span></a>
+        <div class="video-info">
+          <strong>Video: Las buenas noticias vencen a las malas noticias. Los sucesos actuales</strong><span class="duracion">1:51</span>
+          <p>C&oacute;mo las buenas noticias del Reino nos ayudan cuando las noticias de este mundo nos agobian.</p>
+          <a class="btn btn-video" href="https://www.jw.org/es/biblioteca/videos/?appLanguage=S&amp;item=pub-jwbcov24_17_VIDEO" target="_blank" rel="noopener">Ver video en jw.org</a>
+        </div>
       </div>
       <p class="preg"><strong>5.</strong> &iquest;C&oacute;mo ha fortalecido tu fe el precursorado? (Sl 66:19, 20).</p>
     </div>
@@ -222,12 +314,12 @@
   </div>
 
   <p class="pie">Congregaci&oacute;n Iturbide-Mapachapa &middot; Clases de precursor &middot; Viernes 22 de enero de 2027<br>
-  Los videos se ven en jw.org. Las fotos son de la Escuela del Servicio de Precursor y de la Reuni&oacute;n especial con precursores regulares 2027.</p>
+  Los videos se ven en jw.org.</p>
 </main>
 <script>
-// Hora de inicio de la escuela de precursores (ajustar cuando se confirme la hora exacta).
-// Formato ISO con zona horaria de Ciudad de M&eacute;xico (UTC-6 en enero).
-const FECHA_INICIO = '2027-01-22T00:00:00-06:00';
+// Hora de inicio de la escuela de precursores: viernes 22 de enero de 2027, 4:00 p.m., salón del Reino.
+// Formato ISO con zona horaria de Ciudad de México (UTC-6 en enero).
+const FECHA_INICIO = '2027-01-22T16:00:00-06:00';
 const objetivo = new Date(FECHA_INICIO).getTime();
 function dos(n) { return String(n).padStart(2, '0'); }
 function actualizarReloj() {
@@ -280,7 +372,7 @@ function anchoDiapo() { return ventana.clientWidth * 0.84; }
 function desplazamiento(p) { return p * anchoDiapo(); }
 function actualizarPuntosYPie() {
   puntos.forEach(function (p, j) { p.classList.toggle('activo', j === real); });
-  pie.innerHTML = reales[real].querySelector('img').getAttribute('data-pie');
+  pie.textContent = reales[real].querySelector('img').getAttribute('data-pie');
 }
 reales.forEach(function (_, i) {
   const b = document.createElement('button');
@@ -289,6 +381,25 @@ reales.forEach(function (_, i) {
   puntosBox.appendChild(b);
 });
 const puntos = Array.from(puntosBox.children);
+// El pie de foto se toma de la diapositiva que REALMENTE está centrada en la
+// ventana (IntersectionObserver), nunca de la aritmética de scrollLeft: así el
+// nombre que se ve debajo es siempre el de la foto que se está viendo.
+const observador = new IntersectionObserver(function (entradas) {
+  let mejor = null;
+  let mejorRatio = 0;
+  entradas.forEach(function (en) {
+    if (en.intersectionRatio > mejorRatio) { mejorRatio = en.intersectionRatio; mejor = en.target; }
+  });
+  if (mejor && mejorRatio > 0.5) {
+    const idx = parseInt(mejor.getAttribute('data-i'), 10);
+    if (!isNaN(idx) && idx !== real) {
+      real = idx;
+      pos = idx + 1;
+      actualizarPuntosYPie();
+    }
+  }
+}, { root: ventana, threshold: [0, 0.25, 0.5, 0.75, 1] });
+pista.querySelectorAll('.diapositiva').forEach(function (d) { observador.observe(d); });
 function mostrar(i, suave) {
   real = ((i % TOTAL) + TOTAL) % TOTAL;
   pos = real + 1;
@@ -342,37 +453,68 @@ window.addEventListener('resize', function () {
   }, 150);
 });
 // Deslizar con el dedo (táctil) y arrastrar con el mouse.
-// Un toque corto sin deslizar abre la foto en grande.
-let puntero = null;
+// Un toque/clic corto sobre la foto la abre en grande, tanto con dedo como
+// con ratón. CORRECCIÓN del defecto anterior: ya no se usa setPointerCapture
+// (hacía que en el pointerup el objetivo fuera la ventana y la foto nunca se
+// abriera con ratón) ni el objetivo del pointerup; la foto tocada se guarda en
+// el pointerdown y es esa la que se abre.
+let gesto = null;
 ventana.addEventListener('pointerdown', function (e) {
-  puntero = { x: e.clientX, t: Date.now(), tipo: e.pointerType, scroll: ventana.scrollLeft, movido: false };
-  if (e.pointerType === 'mouse') { try { ventana.setPointerCapture(e.pointerId); } catch (err) {} }
+  gesto = { x: e.clientX, y: e.clientY, t: Date.now(), movido: false,
+    scroll: ventana.scrollLeft, tipo: e.pointerType,
+    diapo: e.target.closest ? e.target.closest('.diapositiva') : null };
 });
-ventana.addEventListener('pointermove', function (e) {
-  if (!puntero) return;
-  const dx = e.clientX - puntero.x;
-  if (Math.abs(dx) > 8) puntero.movido = true;
-  if (puntero.tipo === 'mouse') { ventana.scrollLeft = puntero.scroll - dx; }
-});
-ventana.addEventListener('pointerup', function (e) {
-  if (!puntero) return;
-  const fueToque = !puntero.movido && (Date.now() - puntero.t) < 600;
-  const diapo = e.target.closest('.diapositiva');
-  puntero = null;
-  if (fueToque && diapo && !diapo.classList.contains('clon')) {
-    abrirVisor(parseInt(diapo.getAttribute('data-i'), 10));
+window.addEventListener('pointermove', function (e) {
+  if (!gesto) return;
+  if (Math.abs(e.clientX - gesto.x) > 8 || Math.abs(e.clientY - gesto.y) > 8) gesto.movido = true;
+  if (gesto.tipo === 'mouse' && gesto.movido) {
+    ventana.scrollLeft = gesto.scroll - (e.clientX - gesto.x);
   }
 });
-ventana.addEventListener('pointercancel', function () { puntero = null; });
+window.addEventListener('pointerup', function () {
+  if (!gesto) return;
+  const g = gesto;
+  gesto = null;
+  const fueToque = !g.movido && (Date.now() - g.t) < 600;
+  if (fueToque && g.diapo && !luzAbierta) {
+    abrirVisor(parseInt(g.diapo.getAttribute('data-i'), 10));
+  }
+});
+window.addEventListener('pointercancel', function () { gesto = null; });
 
-// ---------- Visor de foto (lightbox) ----------
-// La foto se queda abierta hasta que la persona pulsa la X de arriba.
+// ---------- Visor de foto (lightbox, estilo Facebook, con zoom) ----------
+// La foto se abre ENCIMA de la página (la página sigue detrás) y se queda
+// abierta hasta que la persona pulsa la X de arriba. Se puede acercar y
+// alejar con los botones +/-, la rueda del ratón, el pellizco táctil y el
+// doble clic; al estar acercada se arrastra con el dedo o el ratón.
 const visor = document.getElementById('visor');
+const visorFoto = document.getElementById('visor-foto');
+const visorImg = document.getElementById('visor-img');
+let zoom = { s: 1, x: 0, y: 0 };
+function aplicarZoom() {
+  visorImg.style.transform = 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')';
+}
+function zoomAlrededor(ns, cx, cy) {
+  ns = Math.min(4, Math.max(1, ns));
+  if (ns === 1) { zoom = { s: 1, x: 0, y: 0 }; aplicarZoom(); return; }
+  const r = visorImg.getBoundingClientRect();
+  const dx = cx - (r.left + r.width / 2);
+  const dy = cy - (r.top + r.height / 2);
+  zoom.x = zoom.x + (zoom.s - ns) * dx / zoom.s;
+  zoom.y = zoom.y + (zoom.s - ns) * dy / zoom.s;
+  zoom.s = ns;
+  aplicarZoom();
+}
+function centroVisor() {
+  const r = visorFoto.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
 function abrirVisor(i) {
   luzAbierta = true;
   pararAuto();
+  zoom = { s: 1, x: 0, y: 0 };
+  aplicarZoom();
   const img = reales[i].querySelector('img');
-  const visorImg = document.getElementById('visor-img');
   visorImg.src = img.src;
   visorImg.alt = img.alt;
   document.getElementById('visor-pie').textContent = img.getAttribute('data-pie');
@@ -386,60 +528,116 @@ function cerrarVisor() {
   reiniciarAuto();
 }
 document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !visor.hidden) cerrarVisor();
+});
+document.getElementById('zoom-mas').addEventListener('click', function () {
+  const c = centroVisor();
+  zoomAlrededor(zoom.s * 1.3, c.x, c.y);
+});
+document.getElementById('zoom-menos').addEventListener('click', function () {
+  const c = centroVisor();
+  zoomAlrededor(zoom.s / 1.3, c.x, c.y);
+});
+visorFoto.addEventListener('wheel', function (e) {
+  e.preventDefault();
+  zoomAlrededor(zoom.s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY);
+}, { passive: false });
+visorFoto.addEventListener('dblclick', function (e) {
+  zoomAlrededor(zoom.s === 1 ? 2 : 1, e.clientX, e.clientY);
+});
+// Pellizco táctil para acercar/alejar y arrastre con un dedo cuando hay zoom.
+const pellizco = new Map();
+let distPellizco = 0;
+let escalaPellizco = 1;
+let arrastre = null;
+visorFoto.addEventListener('pointerdown', function (e) {
+  pellizco.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pellizco.size === 2) {
+    const p = Array.from(pellizco.values());
+    distPellizco = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    escalaPellizco = zoom.s;
+    arrastre = null;
+  } else if (pellizco.size === 1 && zoom.s > 1) {
+    arrastre = { x: e.clientX, y: e.clientY, zx: zoom.x, zy: zoom.y };
+    visorImg.classList.add('arrastrando');
+  }
+});
+visorFoto.addEventListener('pointermove', function (e) {
+  if (!pellizco.has(e.pointerId)) return;
+  pellizco.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pellizco.size === 2) {
+    const p = Array.from(pellizco.values());
+    const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+    if (distPellizco > 0) {
+      zoomAlrededor(escalaPellizco * d / distPellizco,
+        (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+    }
+  } else if (arrastre) {
+    zoom.x = arrastre.zx + (e.clientX - arrastre.x);
+    zoom.y = arrastre.zy + (e.clientY - arrastre.y);
+    aplicarZoom();
+  }
+});
+function finPunteroVisor(e) {
+  pellizco.delete(e.pointerId);
+  if (pellizco.size < 2) { distPellizco = 0; }
+  if (pellizco.size === 0) { arrastre = null; visorImg.classList.remove('arrastrando'); }
+}
+visorFoto.addEventListener('pointerup', finPunteroVisor);
+visorFoto.addEventListener('pointercancel', finPunteroVisor);
 
 // ---------- Música de fondo ----------
-// Canción 81 «La vida del precursor» (instrumental, la que se usa en las reuniones).
-// PARA ACTIVAR EL AUDIO EN LA PÁGINA: pegar en MUSICA_URL la URL directa del
-// archivo de audio instrumental de jw.org (del CDN de jw.org). Esa URL solo se
-// puede copiar abriendo la página de la canción en jw.org con el navegador:
-// Biblioteca › Canciones › «Cantemos con gozo» › canción 81. NO se debe
-// descargar el audio ni guardarlo en este repositorio: jw.org permite
-// compartir enlaces, pero prohíbe publicar sus audios en otro sitio.
-// Mientras MUSICA_URL esté vacía, el botón abre jw.org para escucharla allí.
+// Canción 81 «La vida del precursor» (instrumental, la que se usa en las reuniones),
+// transmitida desde el CDN de jw.org (sin copiar el archivo). Uso interno de la
+// congregación, no para distribuir.
+// La música SUENA POR DEFECTO al abrir la página; quien la visita decide si la
+// silencia. El botón muestra SIEMPRE el estado actual: sonando = bocina con ondas
+// + «Silenciar»; silenciado = bocina con X roja + «Escuchar».
 const MUSICA_URL = 'https://cfp2.jw-cdn.org/a/463721/1/o/sjjm_S_081.mp3';
 const btnMusica = document.getElementById('btn-musica');
 const audio = new Audio();
 audio.loop = true;
-audio.preload = 'none';
+audio.preload = 'auto';
 audio.volume = 0.5;
-let musicaSonando = false;
-const ICONO_CON_SONIDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-const ICONO_SILENCIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+audio.src = MUSICA_URL;
+let silenciadoPorUsuario = false;
+const ICONO_SONANDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICONO_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><line x1="16" y1="9" x2="22" y2="15" stroke="#ff5a5a" stroke-width="2.5"/><line x1="22" y1="9" x2="16" y2="15" stroke="#ff5a5a" stroke-width="2.5"/></svg>';
 function actualizarBotonMusica() {
-  if (!MUSICA_URL) {
-    btnMusica.classList.add('sin-audio');
-    btnMusica.innerHTML = ICONO_CON_SONIDO + '<span>M&uacute;sica</span>';
-    btnMusica.setAttribute('aria-label', 'Música: La vida del precursor, en jw.org');
-    return;
+  const sonando = !audio.paused;
+  btnMusica.classList.toggle('sonando', sonando);
+  btnMusica.classList.toggle('silenciada', !sonando);
+  btnMusica.innerHTML = (sonando ? ICONO_SONANDO : ICONO_MUTE) +
+    '<span>' + (sonando ? 'Silenciar' : 'Escuchar') + '</span>';
+  btnMusica.setAttribute('aria-label', sonando ? 'Silenciar la música' : 'Escuchar la música');
+}
+// El botón se actualiza desde los eventos del audio (la fuente de verdad), no
+// justo después de llamar a play(): ese era el defecto anterior — play() es
+// asíncrono y el botón se quedaba en «Silencio» aunque ya sonara.
+audio.addEventListener('play', actualizarBotonMusica);
+audio.addEventListener('playing', actualizarBotonMusica);
+audio.addEventListener('pause', actualizarBotonMusica);
+btnMusica.addEventListener('click', function () {
+  if (audio.paused) {
+    silenciadoPorUsuario = false;
+    audio.play().catch(function () {});
+  } else {
+    silenciadoPorUsuario = true;
+    audio.pause();
   }
-  btnMusica.classList.toggle('silenciada', !musicaSonando);
-  btnMusica.innerHTML = (musicaSonando ? ICONO_CON_SONIDO : ICONO_SILENCIO) +
-    '<span>' + (musicaSonando ? 'Sonando' : 'Silencio') + '</span>';
-  btnMusica.setAttribute('aria-label', musicaSonando ? 'Silenciar la música' : 'Escuchar la música');
+});
+// Autoplay por defecto al abrir la página. Si el navegador lo bloquea, la
+// música arranca con la primera interacción (clic, toque o tecla), salvo que
+// la persona ya la haya silenciado a propósito.
+audio.play().catch(function () {});
+function arrancarEnInteraccion() {
+  if (!silenciadoPorUsuario && audio.paused) {
+    audio.play().catch(function () {});
+  }
 }
-if (MUSICA_URL) {
-  audio.src = MUSICA_URL;
-  btnMusica.addEventListener('click', function () {
-    if (musicaSonando) { audio.pause(); musicaSonando = false; }
-    else {
-      audio.play().then(function () { musicaSonando = true; }).catch(function () { musicaSonando = false; });
-    }
-    actualizarBotonMusica();
-  });
-  // Los navegadores bloquean el sonido automático hasta que la persona toca
-  // la página: se intenta al cargar y, si lo bloquea, con el primer toque.
-  audio.play().then(function () { musicaSonando = true; actualizarBotonMusica(); }).catch(function () {});
-  document.addEventListener('pointerdown', function arrancarMusica(e) {
-    if (e.target.closest('#btn-musica')) return;
-    if (!musicaSonando) {
-      audio.play().then(function () { musicaSonando = true; actualizarBotonMusica(); }).catch(function () {});
-    }
-  }, { once: true });
-} else {
-  btnMusica.addEventListener('click', function () {
-    window.open('https://www.jw.org/es', '_blank', 'noopener');
-  });
-}
+document.addEventListener('pointerdown', arrancarEnInteraccion);
+document.addEventListener('keydown', arrancarEnInteraccion);
 actualizarBotonMusica();
 
 mostrar(0, false);
